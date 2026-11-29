@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de achados · Império</title><meta name="description" content="Listas de achados do Império."><meta property="og:title" content="Lista de achados · Império"><meta property="og:description" content="Listas de achados do Império.">
+<link rel="canonical" href="https://grupoimperio.tec.br/l/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4ef;color:#1d1d1f;display:grid;place-items:center;min-height:100vh}p{opacity:.7}</style></head>
+<body><p id="msg">Carregando as ofertas…</p>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),base="https://imperio-vitrine.cesar-1ec.workers.dev";
+var path="/l/"+((q.get("s")||"hoje").replace(/[^a-z0-9-]/g,""));
+fetch(base+path,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(h){document.open();document.write(h);document.close();}).catch(function(){document.getElementById("msg").textContent="As ofertas de hoje ainda não foram publicadas. Volte mais tarde!";});
+})();
+</script></body></html>
