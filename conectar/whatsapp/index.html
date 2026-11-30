@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectar meu WhatsApp · Império Tecnologia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<style>
+body{margin:0;background:#faf6ec;color:#1b1813;font:16px/1.6 Poppins,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:40px 20px}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px}
+ol{padding-left:20px}li{margin:6px 0}
+.btn{display:block;width:100%;background:#1877f2;color:#fff;border:0;border-radius:10px;padding:16px;font:600 17px Poppins,system-ui,sans-serif;cursor:pointer;margin:22px 0 10px}
+.btn:disabled{opacity:.6}
+.box{background:#fff;border:1px solid #eadfc4;border-radius:12px;padding:14px 16px;margin-top:14px}
+.ok{color:#1d7a3a;font-weight:600}.err{color:#b3261e;font-weight:600}
+small{color:#6b6252}
+a{color:#8a6a12}
+</style>
+</head><body><div class="wrap">
+<h1>Conectar o WhatsApp da sua empresa</h1>
+<p>Faça isto <b>no seu próprio celular ou computador</b>. Tudo continua no nome da sua empresa e você pode desconectar quando quiser. A Império nunca recebe a sua senha.</p>
+<ol>
+<li>Tenha à mão o celular com o <b>WhatsApp Business</b> atualizado.</li>
+<li>Toque no botão azul e entre com <b>o seu Facebook</b>.</li>
+<li>Escolha a sua empresa e a opção de <b>conectar o app WhatsApp Business que você já usa</b>, com o seu número.</li>
+<li>No WhatsApp Business, aprove a conexão e escolha <b>compartilhar o histórico de conversas</b>.</li>
+</ol>
+<button id="b" class="btn" disabled>Carregando…</button>
+<div id="st" class="box" hidden></div>
+<p><small>Conexão oficial da Meta (dona do WhatsApp). Ao conectar, você concorda com os nossos <a href="/termos/">termos</a> e a nossa <a href="/privacidade/#whatsapp">política de privacidade</a>.</small></p>
+</div>
+<script>
+const APP_ID='932348486512968', CONFIG_ID='2350981805753539';
+const API='https://imperio-ycloud-webhook.cesar-1ec.workers.dev/meta/conectar';
+const clinica=new URLSearchParams(location.search).get('c')||'';
+const b=document.getElementById('b'), st=document.getElementById('st');
+let sess={};
+function msg(h,cls){st.hidden=false;st.innerHTML='<span class="'+(cls||'')+'">'+h+'</span>';}
+window.fbAsyncInit=function(){FB.init({appId:APP_ID,autoLogAppEvents:true,xfbml:false,version:'v22.0'});b.disabled=false;b.textContent='Conectar meu WhatsApp';};
+(function(d,s,id){var js,f=d.getElementsByTagName(s)[0];if(d.getElementById(id))return;js=d.createElement(s);js.id=id;js.async=true;js.defer=true;js.crossOrigin='anonymous';js.src='https://connect.facebook.net/pt_BR/sdk.js';f.parentNode.insertBefore(js,f);}(document,'script','facebook-jssdk'));
+window.addEventListener('message',function(e){
+  if(!e.origin||!e.origin.endsWith('facebook.com'))return;
+  try{const d=JSON.parse(e.data);if(d.type==='WA_EMBEDDED_SIGNUP'){sess={evento:d.event,...(d.data||{})};
+    if(d.event==='CANCEL')msg('A conexão foi interrompida na etapa "'+(d.data&&d.data.current_step||'')+'". Você pode tocar no botão e tentar de novo.','err');
+    if(d.event==='ERROR')msg('A Meta informou um erro: '+(d.data&&d.data.error_message||'')+'. Tente de novo ou fale com a gente.','err');}}catch(_){}
+});
+b.onclick=function(){
+  b.disabled=true;msg('Abrindo a janela da Meta… se nada aparecer, permita pop-ups para este site.');
+  FB.login(function(r){
+    if(r.authResponse&&r.authResponse.code){
+      msg('Conectando… só um instante.');
+      fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:r.authResponse.code,clinica,waba_id:sess.waba_id,phone_number_id:sess.phone_number_id,business_id:sess.business_id,evento:sess.evento})})
+      .then(x=>x.json()).then(j=>{ if(j.ok) msg('✅ Pronto! O seu WhatsApp está conectado. Pode fechar esta página e avisar a gente.','ok'); else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada e te chama em seguida.','err'); b.disabled=false;})
+      .catch(()=>{msg('Não conseguimos confirmar agora. A equipe da Império vai conferir e te avisa.','err');b.disabled=false;});
+    } else { b.disabled=false; if(!st.innerHTML.includes('interrompida'))msg('A janela foi fechada antes de terminar. Toque no botão para tentar de novo.','err'); }
+  },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3'}});
+};
+</script>
+</body></html>
