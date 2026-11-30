@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparativo do dia · Império</title><meta name="description" content="O mesmo produto no Mercado Livre, na Amazon e na Shopee: preço de hoje e link direto para comprar."><meta property="og:title" content="Comparativo do dia · Império"><meta property="og:description" content="O mesmo produto nas 3 lojas, com o menor preço de hoje e link direto para comprar.">
+<link rel="canonical" href="https://grupoimperio.tec.br/comparativo/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4ef;color:#1d1d1f;display:grid;place-items:center;min-height:100vh}p{opacity:.7}</style></head>
+<body><p id="msg">Carregando o comparativo…</p>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),base="https://imperio-vitrine.cesar-1ec.workers.dev";
+var path=(/^\d{4}-\d{2}-\d{2}$/.test(q.get("d")||"")?"/c/"+q.get("d"):"/c");
+var g=(q.get("g")||"").replace(/[^a-z0-9-]/g,"").slice(0,40);
+fetch(base+path+(g?"?g="+g:""),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(h){document.open();document.write(h);document.close();}).catch(function(){document.getElementById("msg").textContent="O comparativo de hoje ainda não foi publicado. Volte mais tarde!";});
+})();
+</script></body></html>
