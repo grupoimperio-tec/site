@@ -52,7 +52,7 @@ b.onclick=function(){
       .then(x=>x.json()).then(j=>{ if(j.ok) msg('✅ Pronto! O seu WhatsApp está conectado. Pode fechar esta página e avisar a gente.','ok'); else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada e te chama em seguida.','err'); b.disabled=false;})
       .catch(()=>{msg('Não conseguimos confirmar agora. A equipe da Império vai conferir e te avisa.','err');b.disabled=false;});
     } else { b.disabled=false; if(!st.innerHTML.includes('interrompida'))msg('A janela foi fechada antes de terminar. Toque no botão para tentar de novo.','err'); }
-  },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{setup:{},featureType:'whatsapp_business_app_onboarding',sessionInfoVersion:'3'}});
+  },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{version:'v5'}});
 };
 </script>
 </body></html>
