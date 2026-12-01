@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>ponte</title><body>enviando…<script>
+(async()=>{const out={};for(const n of ['prazo-estendido-feed.png','prazo-estendido-story.png']){const b=await (await fetch(n+'?x='+Date.now())).arrayBuffer();out[n]=b}
+if(window.opener){window.opener.postMessage({tipo:'imperio-midia',arquivos:out},'https://adsmanager.facebook.com');document.body.textContent='ok'}else document.body.textContent='sem opener'})();
+</script>
