@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Publicador Império · seu LinkedIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5E9;--ink:#1d1b16;--mut:#5d574c;--gold:#F7C948;--coral:#C4472D;--teal:#2BB3A3;--card:#fff;--line:#ece3d2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.5}
+body:before{content:"";position:fixed;width:300px;height:300px;border-radius:50%;background:var(--gold);right:-120px;top:-120px;z-index:-1;opacity:.85}
+body:after{content:"";position:fixed;width:200px;height:200px;border-radius:50%;background:var(--teal);left:-80px;bottom:-80px;z-index:-1;opacity:.8}
+.w{max-width:720px;margin:0 auto;padding:28px 18px 80px}
+h1{font-family:'Libre Baskerville',serif;font-weight:400;font-size:34px;line-height:1.15;margin:8px 0 4px}
+h1 i{color:var(--coral)}
+h2{font-size:19px;margin:0 0 10px}
+.marca{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:2px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
+textarea,input,select{width:100%;font:inherit;padding:12px 14px;border:1px solid #ddd2bd;border-radius:12px;background:#fffdf8}
+textarea{resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:600 15px Poppins,sans-serif;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.lite{background:#f1e9d8;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mut{color:var(--mut);font-size:14px}
+.ok{color:#1b7f63;font-weight:600}
+.err{color:var(--coral);font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f1e9d8}
+.pill.aprovado{background:#e3f6f3;color:#16705f}.pill.publicado{background:#fdf0c4;color:#7a5a00}.pill.erro,.pill.erro_reautorizar{background:#fbe1da;color:var(--coral)}.pill.cancelado{background:#eee;color:#777}
+.post{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.post:first-child{border-top:0}
+details summary{cursor:pointer;font-weight:600}
+.cont{font-size:13px;color:var(--mut);text-align:right}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="marca"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M10 46V22l11 10 11-17 11 17 11-10v24z" fill="#e2b13c"/></svg>IMPÉRIO · PUBLICADOR</div>
+  <h1>Seu LinkedIn,<br><i>no seu ritmo.</i></h1>
+  <p class="mut" id="ola">Carregando…</p>
+
+  <div class="card" id="cxConexao"></div>
+
+  <div class="card">
+    <details id="detPerfil">
+      <summary>Sobre você (a IA usa isso para escrever na sua voz)</summary>
+      <label for="sobre">Quem você é e o que faz, em poucas linhas</label>
+      <textarea id="sobre" rows="4" placeholder="Ex.: Sou consultora de RH, ajudo empresas médias a contratar melhor. Falo de recrutamento, cultura e liderança."></textarea>
+      <label for="tom">Tom que você prefere</label>
+      <input id="tom" placeholder="Ex.: direto e leve, sem formalidade demais">
+      <div class="row"><button class="btn lite" id="bSalvar">Salvar</button><span id="msgPerfil" class="mut"></span></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>✍️ Escrever com IA</h2>
+    <label for="tema">Sobre o que você quer falar?</label>
+    <textarea id="tema" rows="3" placeholder="Ex.: o que aprendi contratando a primeira pessoa do meu time"></textarea>
+    <div class="row"><button class="btn gold" id="bIA">Gerar rascunho</button><span class="mut" id="uso"></span></div>
+    <p id="msgIA" class="mut"></p>
+    <label for="texto">Seu post (edite à vontade)</label>
+    <textarea id="texto" rows="12" placeholder="O rascunho aparece aqui. Você também pode escrever do zero."></textarea>
+    <div class="cont" id="cont">0 / 3.000</div>
+    <div id="ajusteBox" style="display:none">
+      <label for="ajuste">Quer mudar algo? Peça um ajuste</label>
+      <div class="row" style="margin-top:0"><input id="ajuste" placeholder="Ex.: mais curto, sem hashtags, mais pessoal" style="flex:1"><button class="btn lite" id="bAjuste">Ajustar</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Agendar</h2>
+    <label for="quando">Quando publicar</label>
+    <input type="datetime-local" id="quando">
+    <div class="row"><button class="btn" id="bAgendar">Agendar no LinkedIn</button><span id="msgAg"></span></div>
+    <p class="mut" style="margin-bottom:0">O post sai sozinho no horário escolhido, direto no seu perfil. Você pode cancelar até a hora de sair.</p>
+  </div>
+
+  <div class="card">
+    <h2>Seus posts</h2>
+    <div id="lista" class="mut">Nenhum post ainda.</div>
+  </div>
+
+  <p class="mut" style="text-align:center;font-size:12px">A Império nunca vê a sua senha do LinkedIn. A conexão é feita na tela do próprio LinkedIn e vale 60 dias.</p>
+</div>
+<script>
+const qs=new URLSearchParams(location.search), C=qs.get('c'), K=qs.get('k');
+const API='https://imperio-publicador.cesar-1ec.workers.dev/app/'+encodeURIComponent(C||'')+'/'+(K||'');
+const $=id=>document.getElementById(id);
+let ultimo='';
+async function api(path,body){const r=await fetch(API+(path?'/'+path:''),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json().catch(()=>({erro:'Falha de conexão.'}));if(!r.ok&&!j.erro)j.erro='Erro '+r.status;return j}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=iso=>new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const NOME_ST={aprovado:'agendado',publicado:'publicado',publicando:'saindo agora',erro:'erro',erro_reautorizar:'reconectar',cancelado:'cancelado',aguardando_aprovacao:'aguardando'};
+async function carregar(){
+  if(!C||!K){$('ola').innerHTML='<span class="err">Link incompleto. Peça o seu link à Império.</span>';return}
+  const d=await api('');
+  if(d.erro){$('ola').innerHTML='<span class="err">'+esc(d.erro)+'</span>';return}
+  $('ola').textContent=d.nome?('Olá, '+d.nome.split(' ')[0]+'! Escreva, ajuste e agende os seus posts por aqui.'):'Escreva, ajuste e agende os seus posts por aqui.';
+  if(d.conectado){const dias=Math.max(0,Math.round((d.expira-Date.now())/864e5));$('cxConexao').innerHTML='<span class="ok">✓ LinkedIn conectado</span> <span class="mut">· '+esc(d.nome||'')+' · autorização vale mais '+dias+' dias</span>'+(dias<=10?' <a class="btn lite" style="margin-left:8px" href="'+d.conectar+'">Renovar</a>':'')}
+  else $('cxConexao').innerHTML='<h2>Primeiro passo: conectar o seu LinkedIn</h2><p class="mut">Você entra na tela do próprio LinkedIn e autoriza. Leva 1 minuto.</p><a class="btn gold" href="'+d.conectar+'">Conectar LinkedIn</a>';
+  $('sobre').value=d.perfil.sobre||'';$('tom').value=d.perfil.tom||'';if(!d.perfil.sobre)$('detPerfil').open=true;
+  $('uso').textContent=d.uso+' de '+d.limite+' rascunhos neste mês';
+  $('lista').innerHTML=d.posts.length?d.posts.map(p=>'<div class="post"><div><span class="pill '+p.status+'">'+(NOME_ST[p.status]||p.status)+'</span> <b>'+fmt(p.quando)+'</b><div class="mut">'+esc(p.inicio)+'…</div></div>'+(p.status==='aprovado'?'<button class="btn lite" onclick="cancelar(\''+p.id+'\')">Cancelar</button>':'')+'</div>').join(''):'Nenhum post ainda.';
+}
+async function gerar(extra){
+  const b=$('bIA');b.disabled=true;$('bAjuste').disabled=true;$('msgIA').textContent='Escrevendo… (uns 10 segundos)';
+  const r=await api('ia',Object.assign({tema:$('tema').value},extra||{}));
+  b.disabled=false;$('bAjuste').disabled=false;
+  if(r.erro){$('msgIA').innerHTML='<span class="err">'+esc(r.erro)+'</span>';return}
+  $('texto').value=ultimo=r.texto;conta();$('msgIA').textContent='Pronto. Leia, ajuste o que quiser e agende.';$('uso').textContent=r.uso+' de '+r.limite+' rascunhos neste mês';$('ajusteBox').style.display='block';
+}
+function conta(){$('cont').textContent=$('texto').value.length.toLocaleString('pt-BR')+' / 3.000'}
+async function cancelar(id){if(!confirm('Cancelar este post agendado?'))return;const r=await api('cancelar',{id});if(r.erro)alert(r.erro);carregar()}
+$('bIA').onclick=()=>gerar();
+$('bAjuste').onclick=()=>gerar({ajuste:$('ajuste').value,anterior:$('texto').value||ultimo});
+$('texto').oninput=conta;
+$('bSalvar').onclick=async()=>{const r=await api('perfil',{sobre:$('sobre').value,tom:$('tom').value});$('msgPerfil').innerHTML=r.ok?'<span class="ok">Salvo</span>':'<span class="err">'+esc(r.erro)+'</span>'};
+$('bAgendar').onclick=async()=>{const v=$('quando').value;if(!v){$('msgAg').innerHTML='<span class="err">Escolha a data e a hora.</span>';return}
+  const b=$('bAgendar');b.disabled=true;const r=await api('agendar',{texto:$('texto').value,quando:new Date(v).toISOString()});b.disabled=false;
+  $('msgAg').innerHTML=r.ok?'<span class="ok">Agendado para '+fmt(r.quando)+' ✓</span>':'<span class="err">'+esc(r.erro)+'</span>';if(r.ok){$('texto').value='';conta();carregar()}};
+(()=>{const d=new Date(Date.now()+864e5);d.setHours(8,30,0,0);const p=n=>String(n).padStart(2,'0');$('quando').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T08:30'})();
+carregar();
+</script>
+</body>
+</html>
