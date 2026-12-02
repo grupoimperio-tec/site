@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /podologia/
+Disallow: /fisioterapia/
 
 Sitemap: https://grupoimperio.tec.br/sitemap.xml

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clínica Malil · Fisioterapia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, cuidadosa, de clínica de bairro em Itu — próxima, sem jargão.
+   IDEA: a página se comporta como a recepção da clínica: ver o que tratamos, marcar pelo WhatsApp, saber os convênios, chegar.
+   PICTURE: cena de estúdio de reabilitação (aparelho de pilates, bola, paciente alongando) em formas largas e luz de janela.
+   COLOUR and TYPE: verde-azulado profundo dominante, areia de apoio, coral de destaque; Outfit nos títulos, Inter no texto.
+   LAYOUT: faixa de aviso, topo com nome e navegação, cena + chamada, serviços, agendamento (conversa no WhatsApp), convênios, endereço, rodapé. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f3,#0c1716);--ink:light-dark(#10201f,#eaf2f0);--muted:light-dark(#4d5e5c,#a9bcb9);
+--teal:light-dark(#0f5c5a,#1f8a85);--teal-d:light-dark(#0a3f3e,#0b2a29);--sand:light-dark(#efe6d8,#16302e);
+--coral:#e86f4f;--card:light-dark(#ffffff,#122423);--line:light-dark(#e3dace,#24403d);--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.demo{background:var(--teal-d);color:#d9ecea;font-size:13px;text-align:center;padding:8px 16px}
+.demo b{color:#fff}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:21px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--muted)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--sand)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{filter:brightness(1.07)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,nav a:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:var(--teal);color:#f2faf9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px);margin-bottom:16px}
+.hero p.lead{font-size:18px;color:#d3ebe8;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#cfe6e3}
+.facts b{display:block;font-family:'Plus Jakarta Sans';font-size:20px;color:#fff}
+.scene{width:100%;height:auto;display:block;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card svg{width:40px;height:40px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:15px;margin:6px 0 0}
+.intro{color:var(--muted);max-width:44em;font-size:17px}
+.sand{background:var(--sand)}
+.team-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.filter{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px 'Plus Jakarta Sans';cursor:pointer;min-height:40px}
+.filter[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.filter:focus-visible,.pro button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+.pro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.pro .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 19px 'Plus Jakarta Sans';color:#fff;margin-bottom:6px}
+.pro h3{font-size:17px}
+.pro .reg{font-size:13px;color:var(--muted)}
+.pro .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.pro .tags span{font-size:12.5px;background:var(--sand);border-radius:999px;padding:3px 10px}
+.pro button{margin-top:auto;border:0;border-radius:999px;background:var(--wa);color:#fff;font:600 14px 'Plus Jakarta Sans';padding:10px 12px;min-height:44px;cursor:pointer}
+.pro[hidden]{display:none}
+.count{font-size:14px;color:var(--muted);margin-top:14px}
+
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;margin-bottom:18px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:600}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+.phone{background:light-dark(#e9e3d8,#0f1e1d);border-radius:28px;padding:14px;max-width:390px;margin-inline:auto;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.phone-top{display:flex;align-items:center;gap:10px;background:var(--teal-d);color:#fff;border-radius:18px 18px 0 0;padding:12px 14px}
+.phone-top i{width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.phone-top small{display:block;color:#a8cdc9;font-size:12px}
+.chat{background:light-dark(#f4efe6,#132625);padding:14px;border-radius:0 0 18px 18px;min-height:380px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(6px);animation:in .35s ease forwards}
+.me{align-self:flex-end;background:light-dark(#d6f5d9,#1d4a2b);border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:8px 12px;font:600 13.5px 'Plus Jakarta Sans';cursor:pointer;min-height:36px}
+.chip.on{background:var(--teal);color:#fff}
+@keyframes in{to{opacity:1;transform:none}}
+.restart{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+.restart button{background:none;border:0;color:var(--teal);font:600 13px 'Plus Jakarta Sans';cursor:pointer;text-decoration:underline;padding:8px}
+.ins{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ins span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:17px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.where dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.where dt{color:var(--muted);font-size:14px}
+.where dd{margin:0;font-weight:500}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
+footer{background:var(--teal-d);color:#b9d4d1;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff}
+@media(max-width:860px){.hero .wrap,.book,.where{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:600px){.top{padding-block:10px}.logo{font-size:19px}.hero .btn{width:100%;justify-content:center}}
+
+
+body,button,input{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.logo,.facts b,.pro .av,.steps li::before,.ins span,.filter,.chip,.pro button,.restart button{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+.agenda{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:20px}
+.ag-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ag-head h3{font-size:18px}
+.ag-head span{font-size:13px;color:var(--muted)}
+.ag-grid{display:grid;grid-template-columns:56px repeat(5,minmax(0,1fr));gap:6px}
+.ag-grid .d{font-size:13px;font-weight:700;text-align:center;padding:6px 0}
+.ag-grid .h{font-size:13px;color:var(--muted);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.slot{border:0;border-radius:10px;min-height:40px;font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;color:var(--ink);transition:transform .12s}
+.slot:hover{transform:scale(1.04)}
+.slot[disabled]{cursor:default;opacity:.45;transform:none}
+.slot.sel{outline:3px solid var(--coral);outline-offset:1px}
+.slot:focus-visible{outline:3px solid var(--coral)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px;align-items:center}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.sel-bar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--teal);color:#fff;border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:600}
+.sel-bar.on{display:flex}
+.sel-bar button{background:#fff;color:var(--teal);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
+@media(max-width:600px){.ag-grid{grid-template-columns:44px repeat(5,minmax(0,1fr));gap:4px}.slot{min-height:36px;font-size:13px}}
+/* camada moderna */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(232,111,79,.28),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(43,133,128,.55),transparent 60%),#0a3f3e}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}
+.hero .vis{position:relative}
+.hero .scene{border-radius:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.badge{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);color:#10201f;border-radius:16px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
+.badge small{display:block;font-weight:500;color:#4d5e5c;font-size:12px}
+.badge i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;font-style:normal;font-weight:800}
+.b1{left:-14px;top:22px}.b2{right:-10px;top:46%;animation-delay:-2s}.b3{left:12%;bottom:-16px;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.card,.pro{border-radius:20px;transition:transform .2s,box-shadow .2s}
+.card:hover,.pro:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(10,63,62,.5)}
+.btn{transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-1px)}
+h2{font-weight:800}
+.mbar{display:none}
+@media(max-width:860px){.badge{position:static;margin-top:10px;animation:none}}
+@media(max-width:600px){.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;justify-content:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}footer{padding-bottom:90px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Modelo de demonstração</b> preparado pela Império para a Clínica Malil · informações públicas, a confirmar com a clínica</div>
+<header><div class="top">
+  <a class="logo" href="#inicio" aria-label="Clínica Malil, início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" style="fill:var(--teal)"/><path d="M11 27c3-9 6-13 9-13s6 4 9 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="10.5" r="3" style="fill:var(--coral)"/></svg>
+    Clínica Malil
+  </a>
+  <nav aria-label="Seções">
+    <a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a href="#agendar">Agendar</a><a href="#convenios">Convênios</a><a href="#onde">Onde estamos</a>
+  </nav>
+  <a class="btn btn-wa" href="#agendar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>Agendar</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Fisioterapia e pilates no Centro de Itu</h1>
+    <p class="lead">Avaliação, reabilitação e acompanhamento com uma equipe de fisioterapeutas. Marque sua sessão pelo WhatsApp, a qualquer hora, e escolha o profissional.</p>
+    <div class="acts">
+      <a class="btn btn-wa" href="#agendar">Agendar pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="#convenios">Ver convênios</a>
+    </div>
+    <div class="facts">
+      <span><b>Rua Floriano Peixoto, 1495</b>Centro · Itu/SP</span>
+      <span><b>(11) 4023-0661</b>Telefone da recepção</span>
+    </div>
+  </div>
+  <div class="vis"><svg class="scene" viewBox="0 0 640 460" role="img" aria-label="Sala de fisioterapia com aparelho de pilates e paciente alongando">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f4f1"/><stop offset="1" stop-color="#cfe4df"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#f6dfb8"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c3a2"/><stop offset="1" stop-color="#c4a780"/></linearGradient>
+    </defs>
+    <rect width="640" height="460" rx="20" fill="url(#sky)"/>
+    <rect x="380" y="48" width="200" height="210" rx="10" fill="url(#win)" stroke="#b9d2cc" stroke-width="8"/>
+    <path d="M480 48v210M380 153h200" stroke="#b9d2cc" stroke-width="6"/>
+    <path d="M380 258 250 460h330l60-202z" fill="#fff6e3" opacity=".55"/>
+    <rect y="330" width="640" height="130" fill="url(#floor)"/>
+    <path d="M0 330h640" stroke="#b39167" stroke-width="3"/>
+    <g>
+      <ellipse cx="250" cy="420" rx="200" ry="14" fill="#8a6b47" opacity=".25"/>
+      <rect x="70" y="350" width="360" height="26" rx="10" fill="#0f5c5a"/>
+      <rect x="70" y="350" width="360" height="8" rx="4" fill="#2b8580"/>
+      <rect x="90" y="376" width="14" height="40" rx="4" fill="#0a3f3e"/><rect x="396" y="376" width="14" height="40" rx="4" fill="#0a3f3e"/>
+      <rect x="150" y="334" width="150" height="20" rx="8" fill="#efe6d8"/>
+      <rect x="402" y="300" width="12" height="56" rx="5" fill="#0a3f3e"/>
+      <rect x="388" y="296" width="40" height="10" rx="5" fill="#e86f4f"/>
+    </g>
+    <g>
+      <circle cx="172" cy="300" r="20" fill="#7a4b33"/>
+      <path d="M170 292c8-12 24-8 24 4" fill="#2e1d15"/>
+      <path d="M186 312c40 6 90 14 120 22" stroke="#e86f4f" stroke-width="30" stroke-linecap="round"/>
+      <path d="M300 334c30-8 60-20 90-32" stroke="#0a3f3e" stroke-width="20" stroke-linecap="round"/>
+      <path d="M196 316c40-30 100-40 196-14" stroke="#7a4b33" stroke-width="10" stroke-linecap="round" fill="none"/>
+    </g>
+    <g>
+      <circle cx="530" cy="372" r="46" fill="#e86f4f"/>
+      <path d="M494 352a46 46 0 0 1 60-24" stroke="#f4a48c" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="530" cy="420" rx="44" ry="7" fill="#8a6b47" opacity=".3"/>
+    </g>
+    <g>
+      <rect x="40" y="70" width="110" height="150" rx="12" fill="#fff" opacity=".85"/>
+      <circle cx="95" cy="112" r="22" fill="#0f5c5a" opacity=".15"/>
+      <path d="M95 96v34M80 112h30" stroke="#0f5c5a" stroke-width="6" stroke-linecap="round"/>
+      <rect x="60" y="150" width="70" height="8" rx="4" fill="#cfe4df"/><rect x="60" y="168" width="52" height="8" rx="4" fill="#cfe4df"/><rect x="60" y="186" width="62" height="8" rx="4" fill="#cfe4df"/>
+    </g>
+    <path d="M240 120c18-14 36-14 54 0s36 14 54 0" stroke="#0f5c5a" stroke-width="3" fill="none" opacity=".3"/>
+  </svg>
+    <div class="badge b1"><i style="background:#1fa855">✓</i><div>Agenda pelo WhatsApp<small>24 horas, com botões</small></div></div>
+    <div class="badge b2"><i style="background:#0f5c5a">+</i><div>Equipe de fisioterapeutas<small>cada um com sua agenda</small></div></div>
+    <div class="badge b3"><i style="background:#e86f4f">!</i><div>Lembrete na véspera<small>menos faltas</small></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="tratamentos"><div class="wrap">
+  <h2>O que tratamos</h2>
+  <p class="intro">Cada tratamento começa por uma avaliação. A partir dela, o fisioterapeuta monta o plano de sessões e acompanha a sua evolução.</p>
+  <div class="grid" id="servicos"></div>
+</div></section>
+
+<section class="band sand" id="equipe"><div class="wrap">
+  <h2>Escolha o seu fisioterapeuta</h2>
+  <p class="intro">Cada fisioterapeuta tem a própria agenda. Filtre pelo tratamento, veja quem atende e marque direto com o profissional: o paciente em tratamento volta sempre para quem já o acompanha.</p>
+  <div class="team-tools" id="filtros" role="group" aria-label="Filtrar por tratamento"></div>
+  <div class="agenda" aria-label="Agenda única da clínica">
+    <div class="ag-head"><h3>Agenda única da clínica</h3><span>Cada quadro mostra quantos fisioterapeutas estão livres. Toque em um horário para ver quem atende.</span></div>
+    <div class="ag-grid" id="ag"></div>
+    <div class="leg"><span><i style="background:color-mix(in srgb,var(--teal) 70%,transparent)"></i>vários livres</span><span><i style="background:color-mix(in srgb,var(--teal) 25%,transparent)"></i>poucos livres</span><span><i style="background:var(--sand)"></i>lotado</span></div>
+    <div class="sel-bar" id="selbar"><span id="seltxt"></span><button type="button" id="limpa">Ver todos os horários</button></div>
+  </div>
+  <p class="count" id="contagem"></p>
+  <div class="team" id="time"></div>
+  <p class="note">Horários de exemplo. Modelo com 10 profissionais. Nomes, fotos, registro no CREFITO e especialidades são preenchidos pela clínica, e cada um define os próprios horários.</p>
+</div></section>
+
+<section class="band" id="agendar"><div class="wrap book">
+  <div>
+    <h2>Agende pelo WhatsApp em menos de um minuto</h2>
+    <p class="intro">Sem esperar a recepção abrir. Você escolhe o tratamento, o fisioterapeuta e o horário livre, e recebe a confirmação e o lembrete na véspera.</p>
+    <ol class="steps">
+      <li><div><b>Mande um "oi" para o WhatsApp da clínica</b><span>O atendimento responde na hora, com botões.</span></div></li>
+      <li><div><b>Escolha o tratamento e com quem</b><span>Seu fisioterapeuta de sempre ou o primeiro horário disponível.</span></div></li>
+      <li><div><b>Pegue o horário e confirme</b><span>Só aparecem horários livres de verdade na agenda daquele profissional.</span></div></li>
+      <li><div><b>Responda a ficha antes da avaliação</b><span>A anamnese chega por link e o fisioterapeuta já recebe tudo preenchido.</span></div></li>
+    </ol>
+    <p class="note">Ao lado, uma simulação de como fica a conversa. Toque nos botões para testar.</p>
+  </div>
+  <div>
+    <div class="phone" aria-label="Simulação da conversa de agendamento">
+      <div class="phone-top"><i><svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 27c3-9 6-13 9-13s6 4 9 13" fill="none" stroke="#0f5c5a" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="10.5" r="3.2" fill="#e86f4f"/></svg></i><div><b>Clínica Malil</b><small>conta comercial · online</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+    </div>
+    <div class="restart"><button type="button" id="again">Recomeçar a simulação</button></div>
+  </div>
+</div></section>
+
+<section class="band sand" id="convenios"><div class="wrap">
+  <h2>Convênios atendidos</h2>
+  <p class="intro">Atendemos particular e os convênios abaixo. Ao agendar, informe o seu plano: a recepção confirma a cobertura e a guia.</p>
+  <div class="ins" id="ins"></div>
+  <p class="note">Lista conforme o cadastro público da clínica. A confirmar com a recepção.</p>
+</div></section>
+
+<section class="band" id="onde"><div class="wrap where">
+  <div>
+    <h2>Onde estamos</h2>
+    <p class="intro">No Centro de Itu, na Rua Floriano Peixoto.</p>
+    <dl>
+      <dt>Endereço</dt><dd>Rua Floriano Peixoto, 1495 · Centro · Itu/SP · CEP 13300-055</dd>
+      <dt>Telefone</dt><dd>(11) 4023-0661</dd>
+      <dt>WhatsApp</dt><dd>número da clínica (entra na instalação)</dd>
+      <dt>Horário</dt><dd>a confirmar com a clínica</dd>
+    </dl>
+  </div>
+  <svg class="map" viewBox="0 0 520 320" role="img" aria-label="Mapa ilustrativo do Centro de Itu com a clínica marcada na Rua Floriano Peixoto">
+    <rect width="520" height="320" style="fill:light-dark(#eef3ef,#132625)"/>
+    <g style="stroke:light-dark(#ffffff,#1e3836)" stroke-width="18" stroke-linecap="round">
+      <path d="M-10 90h540"/><path d="M-10 230h540"/><path d="M120-10v340"/><path d="M380-10v340"/><path d="M-10 320 520 0" stroke-width="12"/>
+    </g>
+    <g style="fill:light-dark(#dbe7e1,#183331)"><rect x="140" y="110" width="220" height="100" rx="8"/><rect x="10" y="110" width="92" height="100" rx="8"/><rect x="400" y="110" width="110" height="100" rx="8"/></g>
+    <text x="250" y="84" text-anchor="middle" font-size="13" font-family="Plus Jakarta Sans" style="fill:light-dark(#4d5e5c,#a9bcb9)">Rua Floriano Peixoto</text>
+    <ellipse cx="250" cy="96" rx="16" ry="5" fill="#000" opacity=".15"/>
+    <path d="M250 94c-14-16-22-26-22-38a22 22 0 1 1 44 0c0 12-8 22-22 38Z" fill="#e86f4f"/>
+    <circle cx="250" cy="56" r="8" fill="#fff"/>
+    <text x="250" y="160" text-anchor="middle" font-size="15" font-weight="600" font-family="Plus Jakarta Sans" style="fill:light-dark(#10201f,#eaf2f0)">Clínica Malil · nº 1495</text>
+  </svg>
+</div></section>
+</main>
+<a class="btn btn-wa mbar" href="#agendar">Agendar pelo WhatsApp</a>
+
+<footer class="band"><div class="wrap">
+  <span>Clínica Fisioterápica Malil · Itu/SP</span>
+  <span>Site e agendamento por <a href="https://grupoimperio.tec.br">Grupo Império</a></span>
+</div></footer>
+
+<script>
+{
+const ico = {
+  aval:'<path d="M8 6h16l4 4v24H8z" fill="none" style="stroke:var(--teal)" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 17h10M13 23h10M13 29h6" style="stroke:var(--coral)" stroke-width="2.5" stroke-linecap="round"/>',
+  mov:'<circle cx="20" cy="8" r="4" style="fill:var(--coral)"/><path d="M20 13v12m0 0-7 10m7-10 7 10M10 18h20" style="stroke:var(--teal)" stroke-width="2.8" stroke-linecap="round" fill="none"/>',
+  cine:'<path d="M6 28c6-14 22-14 28 0" fill="none" style="stroke:var(--teal)" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="15" r="5" style="fill:var(--coral)"/>',
+  pil:'<rect x="5" y="24" width="30" height="7" rx="3" style="fill:var(--teal)"/><path d="M10 24V16m20 8V12" style="stroke:var(--teal)" stroke-width="2.8" stroke-linecap="round"/><circle cx="20" cy="14" r="4" style="fill:var(--coral)"/>',
+  mass:'<path d="M8 22c4-6 20-6 24 0" style="stroke:var(--teal)" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M12 30h16" style="stroke:var(--teal)" stroke-width="2.8" stroke-linecap="round"/><circle cx="14" cy="12" r="3.5" style="fill:var(--coral)"/><circle cx="26" cy="12" r="3.5" style="fill:var(--coral)"/>',
+  idoso:'<circle cx="18" cy="8" r="4" style="fill:var(--coral)"/><path d="M18 13l-2 10 5 4 1 9M16 23l-5 13M24 16l6 4v16" style="stroke:var(--teal)" stroke-width="2.8" stroke-linecap="round" fill="none"/>'
+};
+const servicos = [
+  ['aval','Avaliação fisioterapêutica','A primeira consulta: entender a queixa, examinar e montar o plano de tratamento.'],
+  ['mov','Fisioterapia motora','Recuperação de movimento e força após lesões, cirurgias ou dores crônicas.'],
+  ['cine','Cinesioterapia','Exercícios orientados para ganhar mobilidade, estabilidade e resistência.'],
+  ['pil','Pilates','Pilates com acompanhamento de fisioterapeuta, para reabilitar e prevenir.'],
+  ['mass','Massoterapia','Técnicas manuais para aliviar tensão muscular e dor.'],
+  ['idoso','Reabilitação do idoso','Equilíbrio, marcha e autonomia no dia a dia, com segurança.']
+];
+document.getElementById('servicos').innerHTML = servicos.map(([k,t,d]) =>
+  `<article class="card"><svg viewBox="0 0 40 40" aria-hidden="true">${ico[k]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const conv = ['Bradesco Saúde','CABESP','Cassi','NotreDame Intermédica','Sinam','Unimed','Particular'];
+document.getElementById('ins').innerHTML = conv.map(c => `<span>${c}</span>`).join('');
+
+
+const cores=['#0f5c5a','#e86f4f','#2b8580','#b5603f','#3d6f6c','#c2774f','#1f7a6f','#8a5a3c','#4f8a84','#d0684a'];
+const espec={aval:'Avaliação',mov:'Fisioterapia motora',cine:'Cinesioterapia',pil:'Pilates',mass:'Massoterapia',idoso:'Reabilitação do idoso'};
+const time=[['aval','mov','cine'],['pil','cine'],['mov','idoso'],['aval','pil'],['mass','mov'],['idoso','cine'],['aval','mov','pil'],['pil','mass'],['mov','cine','idoso'],['aval','pil','mass']]
+  .map((t,i)=>({n:i+1,t}));
+let filtro='todos', escolhido='', slot=null, slotEsc='';
+const fEl=document.getElementById('filtros'), tEl=document.getElementById('time'), cEl=document.getElementById('contagem');
+fEl.innerHTML=[['todos','Todos'],...Object.entries(espec)].map(([k,v])=>`<button type="button" class="filter" data-k="${k}" aria-pressed="${k==='todos'}">${v}</button>`).join('');
+tEl.innerHTML=time.map(p=>`<article class="pro" data-t="${p.t.join(' ')}"><div class="av" style="background:${cores[p.n-1]}">F${p.n}</div><h3>Fisioterapeuta ${p.n}</h3><span class="reg">CREFITO-3 · registro do profissional</span><div class="tags">${p.t.map(k=>`<span>${espec[k]}</span>`).join('')}</div><button type="button" data-n="${p.n}">Agendar com Fisioterapeuta ${p.n}</button></article>`).join('');
+const dias=(()=>{const r=[],d=new Date();d.setHours(12);while(r.length<5){d.setDate(d.getDate()+1);const w=d.getDay();if(w>0&&w<6)r.push({k:r.length,l:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][w]+' '+d.getDate()});}return r;})();
+const horas=['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00'];
+const turno=n=>n%3===0?[0,1,2,3,4,5,6,7,8]:n%2===0?[0,1,2,3,4]:[3,4,5,6,7,8];
+const livre=(n,d,h)=>turno(n).includes(h)&&((n*7+d*13+h*5)%10)<5;
+const pros=()=>time.filter(p=>filtro==='todos'||p.t.includes(filtro));
+const agEl=document.getElementById('ag');
+const desenha=()=>{
+  let h='<span></span>'+dias.map(d=>`<span class="d">${d.l}</span>`).join('');
+  horas.forEach((hr,hi)=>{h+=`<span class="h">${hr}</span>`;dias.forEach(d=>{const n=pros().filter(p=>livre(p.n,d.k,hi)).length;const a=n===0?0:Math.min(.15+n*.14,.75);const on=slot&&slot.d===d.k&&slot.h===hi;
+    h+=`<button type="button" class="slot${on?' sel':''}" data-d="${d.k}" data-h="${hi}" ${n?'':'disabled'} style="background:${n?`color-mix(in srgb,var(--teal) ${Math.round(a*100)}%,transparent)`:'var(--sand)'};${a>.45?'color:#fff':''}" aria-label="${d.l} ${hr}: ${n} livres">${n||'–'}</button>`;});});
+  agEl.innerHTML=h;
+};
+const aplica=()=>{let n=0;tEl.querySelectorAll('.pro').forEach(c=>{const num=+c.querySelector('button').dataset.n;let ok=filtro==='todos'||c.dataset.t.split(' ').includes(filtro);if(ok&&slot)ok=livre(num,slot.d,slot.h);c.hidden=!ok;if(ok)n++;
+    c.querySelector('button').textContent=slot?`Agendar · ${dias[slot.d].l}, ${horas[slot.h]}`:`Agendar com Fisioterapeuta ${num}`;});
+  const trat=filtro==='todos'?'':` para ${espec[filtro].toLowerCase()}`;
+  cEl.textContent=slot?`${n} fisioterapeuta${n>1?'s':''} livre${n>1?'s':''} ${dias[slot.d].l} às ${horas[slot.h]}${trat}`:`${n} de ${time.length} fisioterapeutas`+(filtro==='todos'?'':` atendem ${espec[filtro].toLowerCase()}`);
+  document.getElementById('selbar').classList.toggle('on',!!slot);
+  document.getElementById('seltxt').textContent=slot?`${dias[slot.d].l} às ${horas[slot.h]} · ${n} livre${n>1?'s':''}${trat}`:'';
+  desenha();};
+agEl.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;const d=+b.dataset.d,h=+b.dataset.h;slot=(slot&&slot.d===d&&slot.h===h)?null:{d,h};aplica();if(slot)document.getElementById('contagem').scrollIntoView({block:'nearest'});});
+document.getElementById('limpa').addEventListener('click',()=>{slot=null;aplica();});
+fEl.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;filtro=b.dataset.k;if(slot&&!pros().some(p=>livre(p.n,slot.d,slot.h)))slot=null;fEl.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));aplica();});
+tEl.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;escolhido='Fisioterapeuta '+b.dataset.n;slotEsc=slot?`${dias[slot.d].l} às ${horas[slot.h]}`:'';document.getElementById('agendar').scrollIntoView();start();});
+aplica();
+
+const chat = document.getElementById('chat');
+let timers = [];
+const add = (cls, html, opts, onPick) => {
+  const m = document.createElement('div');
+  m.className = 'msg ' + cls;
+  m.innerHTML = html;
+  if (opts) {
+    const o = document.createElement('div');
+    o.className = 'opts';
+    opts.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = t;
+      b.addEventListener('click', () => {
+        if (o.dataset.done) return;
+        o.dataset.done = '1'; b.classList.add('on');
+        onPick(t);
+      });
+      o.appendChild(b);
+    });
+    m.appendChild(o);
+  }
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+};
+const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+const start = () => {
+  timers.forEach(clearTimeout); timers = []; chat.innerHTML = '';
+  add('me','Oi, quero marcar fisioterapia');
+  later(600, () => add('bot','Olá! Aqui é a Clínica Malil. O que você quer agendar?',
+    ['Avaliação','Sessão de fisioterapia','Pilates'], t => {
+      add('me', t);
+      const horarios = q => {
+          later(500, () => add('bot',`Horários livres amanhã${q.startsWith('Fisio')?' com '+q:''}:`,
+            ['08:00','10:30','14:00','17:30'], h => {
+              add('me', h);
+              later(500, () => add('bot',`Agendado ✅ ${t}${q.startsWith('Fisio')?' com '+q:''}, amanhã às ${h}.<br>Rua Floriano Peixoto, 1495, Centro. Você recebe um lembrete na véspera.`));
+            }));
+      };
+      if (escolhido && slotEsc) { const h=slotEsc; later(500, () => add('bot',`Agendado ✅ ${t} com ${escolhido}, ${h}.<br>Rua Floriano Peixoto, 1495, Centro. Você recebe um lembrete na véspera.`)); return; }
+      if (escolhido) { later(500, () => add('bot',`Você escolheu ${escolhido}.`)); horarios(escolhido); return; }
+      later(500, () => add('bot','Com quem você prefere?',
+        ['Fisioterapeuta 1','Fisioterapeuta 4','Fisioterapeuta 7','Primeiro horário livre'], q => {
+          add('me', q); horarios(q); }));
+    }));
+};
+document.getElementById('again').addEventListener('click', () => { escolhido=''; slotEsc=''; start(); });
+start();
+}
+</script>
+</body>
+</html>
