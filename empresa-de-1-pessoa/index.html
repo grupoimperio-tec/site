@@ -5,7 +5,7 @@
 <title>Empresa de 1 Pessoa com IA · Império</title>
 <meta name="description" content="O plano para montar uma empresa digital de uma pessoa com agentes de IA: produtos, agentes, plataformas, custos reais e 12 meses de planejamento, a partir do caso real do Grupo Império.">
 <meta property="og:title" content="Empresa de 1 Pessoa com IA · o plano de 12 meses">
-<meta property="og:description" content="Pré-venda R$ 247 até 10/12. Guia, planilha financeira e plano de construção com agentes de IA.">
+<meta property="og:description" content="Lançamento em lotes até 10/12. Guia, planilha financeira e plano de construção com agentes de IA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grupoimperio.tec.br/empresa-de-1-pessoa/">
 <link rel="canonical" href="https://grupoimperio.tec.br/empresa-de-1-pessoa/">
@@ -56,6 +56,12 @@ details summary::after{content:"+";color:var(--ouro);font-weight:700} details[op
 details p{margin-top:8px;color:var(--tx2);font-size:15px}
 .fim{text-align:center;align-items:center} .fim p{color:var(--tx2);max-width:32em}
 footer{text-align:center;color:var(--mut);font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.lotes{display:grid;gap:8px}
+.lote{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:12px 16px;color:var(--mut)}
+.lote b{color:var(--tx2);font-weight:600} .lote .v{font-family:var(--num);font-size:24px;color:var(--mut)} .lote small{grid-column:1/-1;font-size:13px}
+.lote.atual{border:2px solid var(--ouro);color:var(--tx2)} .lote.atual b{color:var(--tx)} .lote.atual .v{color:var(--ouro)}
+.lote.fim{opacity:.5;text-decoration:line-through}
+.faixa{background:var(--tx);color:#f4ead2;border-radius:14px;padding:12px 16px;font-size:15px} .faixa b{color:#e2b13c}
 @media (max-width:640px){.conta{grid-template-columns:1fr}}
 </style><!-- Meta Pixel -->
 <script>
@@ -85,8 +91,9 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <span class="eyebrow">Pré-venda · Empresa de 1 Pessoa com IA</span>
     <h1>Uma pessoa, um time de agentes de IA <em>e um plano de 12 meses.</em></h1>
     <p class="lead">Em 2 semanas, o Grupo Império saiu do zero para site no ar, 6 produtos à venda em 3 plataformas e um time de agentes de IA, cada um com uma função. Este material mostra como montamos, quanto custa e em que ordem fazer, para você construir a sua.</p>
-    <div class="ctas"><a class="btn" href="#preco">Garantir na pré-venda</a><a class="btn sec" href="#inclui">O que vem</a></div>
-    <p class="nota">R$ 247 na pré-venda até 10/12. Depois, R$ 347. Em até 10x no cartão.</p>
+    <div class="ctas"><a class="btn" href="#preco">Ver o lote aberto</a><a class="btn sec" href="#inclui">O que vem</a></div>
+    <p class="faixa" id="faixa">Lançamento em lotes: os primeiros compradores pagam menos. <a href="#preco" style="color:#e2b13c">Ver o lote aberto</a>.</p>
+    <p class="nota">Pré-venda até 10/12. A partir de 11/12, R$ 347. Em até 10x no cartão.</p>
   </header>
 
   <section>
@@ -137,14 +144,42 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
   </section>
 
   <section id="preco">
-    <span class="eyebrow">Pré-venda</span>
-    <h2>R$ 247 <em>até 10/12</em></h2>
+    <span class="eyebrow">Lançamento em lotes</span>
+    <h2>Quanto antes, <em>menor o preço</em></h2>
+    <div class="lotes" id="lotes">
+      <div class="lote" data-ini="2026-12-03" data-fim="2026-12-04" data-link="https://wa.me/5511919163757?text=QUERO%20a%20bolsa%20do%20Empresa%20de%201%20Pessoa%20com%20IA." data-cta="Pedir minha bolsa"><b>Bolsa · 10 vagas</b><span class="v">grátis</span><small>03 e 04/12 · pedido pelo WhatsApp, por ordem de chegada</small></div>
+      <div class="lote" data-ini="2026-12-04" data-fim="2026-12-06" data-link="https://pay.kiwify.com.br/j7DZbQ9" data-cta="Garantir no Lote 1"><b>Lote 1 · 20 vagas</b><span class="v">R$ 47</span><small>de 04 a 06/12</small></div>
+      <div class="lote" data-ini="2026-12-07" data-fim="2026-12-08" data-link="https://pay.kiwify.com.br/tNZqnpM" data-cta="Garantir no Lote 2"><b>Lote 2 · 30 vagas</b><span class="v">R$ 97</span><small>07 e 08/12</small></div>
+      <div class="lote" data-ini="2026-12-09" data-fim="2026-12-10" data-link="https://pay.kiwify.com.br/bYKkETa" data-cta="Garantir no Lote 3"><b>Lote 3 · 40 vagas</b><span class="v">R$ 147</span><small>09 e 10/12</small></div>
+      <div class="lote" data-ini="2026-12-11" data-fim="2099-12-31" data-link="https://pay.kiwify.com.br/4s4Ql5q" data-cta="Comprar agora"><b>Preço normal</b><span class="v">R$ 347</span><small>a partir de 11/12</small></div>
+    </div>
+    <p class="nota">Quando as vagas de um lote acabam, ele fecha antes da data e o próximo abre.</p>
     <div class="planos">
-      <div class="plano destaque"><span class="tag">PRÉ-VENDA</span><h3>Empresa de 1 Pessoa com IA</h3><div class="pr">R$ 247 <small>até 10/12 · depois R$ 347 · até 10x no cartão</small></div>
+      <div class="plano destaque"><span class="tag" id="tag-lote">LOTE ABERTO</span><h3>Empresa de 1 Pessoa com IA</h3>
         <ul><li>Planilha financeira de 12 meses</li><li>Plano de construção com o momento de cada agente</li><li>Guia principal com o caso real da Império</li><li>Módulo 2: prompts, modelos, marketplaces por API</li><li>Comunidade exclusiva no WhatsApp a partir de 11/12</li><li>Bônus: abertura da empresa com contabilidade grátis por 3 meses (taxas oficiais por sua conta)</li><li>Garantia de 7 dias</li></ul>
-        <a class="btn" href="https://pay.kiwify.com.br/4s4Ql5q" target="_blank" rel="noopener">Garantir na pré-venda</a></div>
+        <a class="btn" id="cta-lote" href="https://pay.kiwify.com.br/j7DZbQ9" target="_blank" rel="noopener">Comprar agora</a></div>
     </div>
     <p class="nota">Pagamento por link oficial (Pix ou cartão em até 10x, com juros do parcelamento por conta de quem compra). Nunca pedimos senhas.</p>
+    <script>
+    (function(){
+      // Lotes encerrados manualmente quando as vagas acabam (ex.: ["Bolsa"]).
+      var esgotados=[];
+      var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+      var hoje=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      var ls=[].slice.call(document.querySelectorAll('#lotes .lote')),atual=null;
+      ls.forEach(function(l){var nome=l.querySelector('b').textContent.split(' ·')[0];
+        var fechado=l.dataset.fim<hoje||esgotados.indexOf(nome)>-1;
+        if(fechado){l.classList.add('fim');return;}
+        if(!atual&&l.dataset.ini<=hoje){atual=l;}});
+      if(!atual){atual=ls.filter(function(l){return !l.classList.contains('fim')})[0];}
+      if(!atual)return;
+      atual.classList.add('atual');
+      var a=document.getElementById('cta-lote');a.href=atual.dataset.link;a.textContent=atual.dataset.cta;
+      document.getElementById('tag-lote').textContent=atual.querySelector('b').textContent.toUpperCase();
+      var f=document.getElementById('faixa');
+      if(f)f.innerHTML='Aberto agora: <b>'+atual.querySelector('b').textContent+'</b> por <b>'+atual.querySelector('.v').textContent+'</b>. <a href="#preco" style="color:#e2b13c">Ver os lotes</a>.';
+    })();
+    </script>
   </section>
 
   <section>
@@ -159,7 +194,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
 
   <section class="fim">
     <h2>Sua empresa digital <em>começa com um plano.</em></h2>
-    <div class="ctas" style="justify-content:center"><a class="btn" href="#preco">Garantir na pré-venda</a><a class="btn sec" href="https://wa.me/5511919163757?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Empresa%20de%201%20Pessoa%20com%20IA." target="_blank" rel="noopener">Tirar uma dúvida</a></div>
+    <div class="ctas" style="justify-content:center"><a class="btn" href="#preco">Comprar agora</a><a class="btn sec" href="https://wa.me/5511919163757?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Empresa%20de%201%20Pessoa%20com%20IA." target="_blank" rel="noopener">Tirar uma dúvida</a></div>
   </section>
   <footer><p>Grupo Império · grupoimperio.tec.br · WhatsApp (11) 91916-3757</p>
   <p>Material de planejamento. Valores de receita são exemplos, sem promessa de resultado. Preços de ferramentas de terceiros podem mudar.</p></footer>
