@@ -34,16 +34,18 @@ const b=document.getElementById('b'), st=document.getElementById('st');
 function msg(h,cls){st.hidden=false;st.innerHTML='<span class="'+(cls||'')+'">'+h+'</span>';}
 window.fbAsyncInit=function(){FB.init({appId:APP_ID,autoLogAppEvents:true,xfbml:false,version:'v22.0'});b.disabled=false;b.textContent='Conectar meu Instagram';};
 (function(d,s,id){var js,f=d.getElementsByTagName(s)[0];if(d.getElementById(id))return;js=d.createElement(s);js.id=id;js.async=true;js.defer=true;js.crossOrigin='anonymous';js.src='https://connect.facebook.net/pt_BR/sdk.js';f.parentNode.insertBefore(js,f);}(document,'script','facebook-jssdk'));
+const RU=location.origin+location.pathname;
+const qs=new URLSearchParams(location.search);
+function enviar(code){
+  msg('Conectando… só um instante.');
+  fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,redirect_uri:RU})})
+  .then(x=>x.json()).then(j=>{ if(j.ok) msg('✅ Pronto! Conectado: '+j.contas.map(c=>'@'+c.instagram).join(', ')+'. Pode fechar esta página.','ok'); else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada.','err'); history.replaceState(null,'',RU);})
+  .catch(()=>msg('Não conseguimos confirmar agora. A equipe da Império vai conferir e te avisa.','err'));
+}
+if(qs.get('code')) enviar(qs.get('code'));
+else if(qs.get('error')) msg('A conexão não foi concluída. Toque no botão para tentar de novo.','err');
 b.onclick=function(){
-  b.disabled=true;msg('Abrindo a janela da Meta… se nada aparecer, permita pop-ups para este site.');
-  FB.login(function(r){
-    if(r.authResponse&&r.authResponse.code){
-      msg('Conectando… só um instante.');
-      fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:r.authResponse.code})})
-      .then(x=>x.json()).then(j=>{ if(j.ok) msg('✅ Pronto! Conectado: '+j.contas.map(c=>'@'+c.instagram).join(', ')+'. Pode fechar esta página.','ok'); else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada.','err'); b.disabled=false;})
-      .catch(()=>{msg('Não conseguimos confirmar agora. A equipe da Império vai conferir e te avisa.','err');b.disabled=false;});
-    } else { b.disabled=false; msg('A janela foi fechada antes de terminar. Toque no botão para tentar de novo.','err'); }
-  },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true});
+  location.href='https://www.facebook.com/v22.0/dialog/oauth?client_id='+APP_ID+'&config_id='+CONFIG_ID+'&response_type=code&override_default_response_type=true&redirect_uri='+encodeURIComponent(RU);
 };
 </script>
 </body></html>
