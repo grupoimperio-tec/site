@@ -129,6 +129,20 @@ body,button,input{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .sel-bar.on{display:flex}
 .sel-bar button{background:#fff;color:var(--teal);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
 @media(max-width:600px){.ag-grid{grid-template-columns:44px repeat(5,minmax(0,1fr));gap:4px}.slot{min-height:36px;font-size:13px}}
+
+.guias{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin-top:22px}
+.guia{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.guia:last-child{border-bottom:0}
+.guia b{display:block}.guia small{color:var(--muted);font-size:13px}
+.prazo{font-weight:700;font-variant-numeric:tabular-nums}
+.prazo.alto{color:#c2452d}.prazo.medio{color:#b5793a}
+.guia button{border:1.5px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer;font-family:inherit}
+.guia button.feito{background:var(--teal);color:#fff}
+.encaixe{grid-column:1/-1;background:var(--sand);border-radius:12px;padding:10px 14px;font-size:14px}
+.resumo-g{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.resumo-g div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.resumo-g b{display:block;font-size:26px;font-weight:800}
+@media(max-width:700px){.guia{grid-template-columns:minmax(0,1fr) auto}.guia .c2,.guia .c3{grid-column:1}}
 /* camada moderna */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(232,111,79,.28),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(43,133,128,.55),transparent 60%),#0a3f3e}
 .hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}
@@ -156,7 +170,7 @@ h2{font-weight:800}
     Clínica Malil
   </a>
   <nav aria-label="Seções">
-    <a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a href="#agendar">Agendar</a><a href="#convenios">Convênios</a><a href="#onde">Onde estamos</a>
+    <a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a href="#agendar">Agendar</a><a href="#guias">Guias</a><a href="#convenios">Convênios</a><a href="#onde">Onde estamos</a>
   </nav>
   <a class="btn btn-wa" href="#agendar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.5-.3Z"/></svg>Agendar</a>
 </div></header>
@@ -264,6 +278,14 @@ h2{font-weight:800}
   </div>
 </div></section>
 
+<section class="band" id="guias"><div class="wrap">
+  <h2>Nenhuma guia de convênio vence sem uso</h2>
+  <p class="intro">Para a recepção: o painel lista as guias autorizadas que estão perto de vencer, quantas sessões ainda faltam e já sugere o encaixe na agenda do fisioterapeuta do paciente. Com o WhatsApp ligado, o paciente recebe o convite para marcar.</p>
+  <div class="resumo-g" id="gres"></div>
+  <div class="guias" id="glist"></div>
+  <p class="note">Dados simulados para demonstração. Na clínica, o painel usa as guias cadastradas na agenda.</p>
+</div></section>
+
 <section class="band sand" id="convenios"><div class="wrap">
   <h2>Convênios atendidos</h2>
   <p class="intro">Atendemos particular e os convênios abaixo. Ao agendar, informe o seu plano: a recepção confirma a cobertura e a guia.</p>
@@ -355,6 +377,13 @@ const aplica=()=>{let n=0;tEl.querySelectorAll('.pro').forEach(c=>{const num=+c.
   document.getElementById('selbar').classList.toggle('on',!!slot);
   document.getElementById('seltxt').textContent=slot?`${dias[slot.d].l} às ${horas[slot.h]} · ${n} livre${n>1?'s':''}${trat}`:'';
   desenha();};
+
+const guias=[{p:'Paciente A',c:'Unimed',f:4,s:4,d:3},{p:'Paciente B',c:'Bradesco Saúde',f:2,s:6,d:5},{p:'Paciente C',c:'Cassi',f:7,s:3,d:8},{p:'Paciente D',c:'NotreDame Intermédica',f:1,s:5,d:12},{p:'Paciente E',c:'Sinam',f:9,s:2,d:16}];
+const gl=document.getElementById('glist'), gr=document.getElementById('gres');
+const proxLivre=f=>{for(let d=0;d<dias.length;d++)for(let h=0;h<horas.length;h++)if(livre(f,d,h))return `${dias[d].l} às ${horas[h]}`;return 'próxima semana';};
+gr.innerHTML=`<div><b>${guias.length}</b>guias vencem em 20 dias</div><div><b>${guias.reduce((a,g)=>a+g.s,0)}</b>sessões autorizadas ainda não usadas</div><div><b>${guias.filter(g=>g.d<=7).length}</b>vencem em até 7 dias</div>`;
+gl.innerHTML=guias.map((g,i)=>`<div class="guia"><div><b>${g.p}</b><small>${g.c} · Fisioterapeuta ${g.f}</small></div><div class="c2"><b>${g.s} sessões</b><small>sem agendamento</small></div><div class="c3"><span class="prazo ${g.d<=5?'alto':g.d<=10?'medio':''}">vence em ${g.d} dias</span></div><button type="button" data-i="${i}">Sugerir encaixe</button></div>`).join('');
+gl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.classList.contains('feito'))return;const g=guias[+b.dataset.i];b.classList.add('feito');b.textContent='Encaixe sugerido';const box=document.createElement('div');box.className='encaixe';box.textContent=`Próximo horário livre com Fisioterapeuta ${g.f}: ${proxLivre(g.f)}. Mensagem pronta para o paciente: "Sua guia ${g.c} ainda tem ${g.s} sessões e vence em ${g.d} dias. Quer marcar?"`;b.closest('.guia').appendChild(box);});
 agEl.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;const d=+b.dataset.d,h=+b.dataset.h;slot=(slot&&slot.d===d&&slot.h===h)?null:{d,h};aplica();if(slot)document.getElementById('contagem').scrollIntoView({block:'nearest'});});
 document.getElementById('limpa').addEventListener('click',()=>{slot=null;aplica();});
 fEl.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;filtro=b.dataset.k;if(slot&&!pros().some(p=>livre(p.n,slot.d,slot.h)))slot=null;fEl.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));aplica();});
