@@ -177,7 +177,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
       var a=document.getElementById('cta-lote');a.href=atual.dataset.link;a.textContent=atual.dataset.cta;
       document.getElementById('tag-lote').textContent=atual.querySelector('b').textContent.toUpperCase();
       var f=document.getElementById('faixa');
-      if(f)f.innerHTML='Aberto agora: <b>'+atual.querySelector('b').textContent+'</b> por <b>'+atual.querySelector('.v').textContent+'</b>. <a href="#preco" style="color:#e2b13c">Ver os lotes</a>.';
+      if(f)f.innerHTML='Aberto agora: <b>'+atual.querySelector('b').textContent+'</b>, <b>'+atual.querySelector('.v').textContent+'</b>. <a href="#preco" style="color:#e2b13c">Ver os lotes</a>.';
     })();
     </script>
   </section>
