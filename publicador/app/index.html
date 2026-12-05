@@ -108,7 +108,7 @@ async function carregar(){
   const d=await api('');
   if(d.erro){$('ola').innerHTML='<span class="err">'+esc(d.erro)+'</span>';return}
   $('ola').textContent=d.nome?('Olá, '+d.nome.split(' ')[0]+'! Escreva, ajuste e agende os seus posts por aqui.'):'Escreva, ajuste e agende os seus posts por aqui.';
-  if(d.conectado){const dias=Math.max(0,Math.round((d.expira-Date.now())/864e5));$('cxConexao').innerHTML='<span class="ok">✓ LinkedIn conectado</span> <span class="mut">· '+esc(d.nome||'')+' · autorização vale mais '+dias+' dias</span>'+(dias<=10?' <a class="btn lite" style="margin-left:8px" href="'+d.conectar+'">Renovar</a>':'')}
+  if(d.conectado){const dias=Math.max(0,Math.round((d.expira-Date.now())/864e5));$('cxConexao').innerHTML='<span class="ok">✓ LinkedIn conectado</span> <span class="mut">· '+esc(d.nome||'')+' · autorização vale mais '+dias+' dias</span>'+(dias<=10?'<p class="err" style="margin:12px 0 6px">'+(dias<=0?'Sua autorização venceu. Os posts agendados só saem depois de reconectar.':'Sua autorização vence em '+dias+(dias===1?' dia':' dias')+'. Reconecte agora para os posts agendados não pararem.')+'</p><a class="btn gold" href="'+d.conectar+'">Reconectar LinkedIn (1 minuto)</a>':'')}
   else $('cxConexao').innerHTML='<h2>Primeiro passo: conectar o seu LinkedIn</h2><p class="mut">Você entra na tela do próprio LinkedIn e autoriza. Leva 1 minuto.</p><a class="btn gold" href="'+d.conectar+'">Conectar LinkedIn</a>';
   if(d.autores&&d.autores.length>1){$('boxAutor').style.display='block';$('autor').innerHTML=d.autores.map(a=>'<option value="'+esc(a.urn)+'">'+esc(a.nome)+'</option>').join('')}
   if(d.looplix){$('cxNum').style.display='block';numeros()}
