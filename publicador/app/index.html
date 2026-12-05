@@ -35,6 +35,7 @@ textarea{resize:vertical}
 .post{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
 .post:first-child{border-top:0}
 details summary{cursor:pointer;font-weight:600}
+.thumb{position:relative}.thumb img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.thumb button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:22px;height:22px;background:var(--ink);color:#fff;cursor:pointer;font-size:12px}
 .cont{font-size:13px;color:var(--mut);text-align:right}
 </style>
 </head>
@@ -66,6 +67,9 @@ details summary{cursor:pointer;font-weight:600}
     <label for="texto">Seu post (edite à vontade)</label>
     <textarea id="texto" rows="12" placeholder="O rascunho aparece aqui. Você também pode escrever do zero."></textarea>
     <div class="cont" id="cont">0 / 3.000</div>
+    <label for="fotos">Fotos (opcional, até 4)</label>
+    <input type="file" id="fotos" accept="image/jpeg,image/png" multiple>
+    <div id="prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
     <div id="ajusteBox" style="display:none">
       <label for="ajuste">Quer mudar algo? Peça um ajuste</label>
       <div class="row" style="margin-top:0"><input id="ajuste" placeholder="Ex.: mais curto, sem hashtags, mais pessoal" style="flex:1"><button class="btn lite" id="bAjuste">Ajustar</button></div>
@@ -114,7 +118,7 @@ async function carregar(){
   if(d.looplix){$('cxNum').style.display='block';numeros()}
   $('sobre').value=d.perfil.sobre||'';$('tom').value=d.perfil.tom||'';if(!d.perfil.sobre)$('detPerfil').open=true;
   $('uso').textContent=d.uso+' de '+d.limite+' rascunhos neste mês';
-  $('lista').innerHTML=d.posts.length?d.posts.map(p=>'<div class="post"><div><span class="pill '+p.status+'">'+(NOME_ST[p.status]||p.status)+'</span> <b>'+fmt(p.quando)+'</b> <span class="mut">· '+esc(p.autor_nome||'Meu perfil')+'</span><div class="mut">'+esc(p.inicio)+'…</div></div>'+(p.status==='aprovado'?'<button class="btn lite" onclick="cancelar(\''+p.id+'\')">Cancelar</button>':'')+'</div>').join(''):'Nenhum post ainda.';
+  $('lista').innerHTML=d.posts.length?d.posts.map(p=>'<div class="post"><div><span class="pill '+p.status+'">'+(NOME_ST[p.status]||p.status)+'</span> <b>'+fmt(p.quando)+'</b> <span class="mut">· '+esc(p.autor_nome||'Meu perfil')+(p.fotos?' · 📷 '+p.fotos:'')+'</span><div class="mut">'+esc(p.inicio)+'…</div></div>'+(p.status==='aprovado'?'<button class="btn lite" onclick="cancelar(\''+p.id+'\')">Cancelar</button>':'')+'</div>').join(''):'Nenhum post ainda.';
 }
 async function gerar(extra){
   const b=$('bIA');b.disabled=true;$('bAjuste').disabled=true;$('msgIA').textContent='Escrevendo… (uns 10 segundos)';
@@ -130,9 +134,13 @@ $('bAjuste').onclick=()=>gerar({ajuste:$('ajuste').value,anterior:$('texto').val
 $('texto').oninput=conta;
 $('bSalvar').onclick=async()=>{const r=await api('perfil',{sobre:$('sobre').value,tom:$('tom').value});$('msgPerfil').innerHTML=r.ok?'<span class="ok">Salvo</span>':'<span class="err">'+esc(r.erro)+'</span>'};
 $('bAgendar').onclick=async()=>{const v=$('quando').value;if(!v){$('msgAg').innerHTML='<span class="err">Escolha a data e a hora.</span>';return}
-  const b=$('bAgendar');b.disabled=true;const r=await api('agendar',{texto:$('texto').value,quando:new Date(v).toISOString(),autor:$('boxAutor').style.display==='block'?$('autor').value:undefined});b.disabled=false;
-  $('msgAg').innerHTML=r.ok?'<span class="ok">Agendado para '+fmt(r.quando)+' ✓</span>':'<span class="err">'+esc(r.erro)+'</span>';if(r.ok){$('texto').value='';conta();carregar()}};
+  const b=$('bAgendar');b.disabled=true;const r=await api('agendar',{texto:$('texto').value,quando:new Date(v).toISOString(),autor:$('boxAutor').style.display==='block'?$('autor').value:undefined,imagens:fotos});b.disabled=false;
+  $('msgAg').innerHTML=r.ok?'<span class="ok">Agendado para '+fmt(r.quando)+' ✓</span>':'<span class="err">'+esc(r.erro)+'</span>';if(r.ok){$('texto').value='';fotos=[];mostra();conta();carregar()}};
 (()=>{const d=new Date(Date.now()+864e5);d.setHours(8,30,0,0);const p=n=>String(n).padStart(2,'0');$('quando').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T08:30'})();
+let fotos=[];
+function reduz(f){return new Promise((ok,erro)=>{const im=new Image();im.onload=()=>{const M=1600,e=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*e);c.height=Math.round(im.height*e);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL('image/jpeg',0.85))};im.onerror=()=>erro();im.src=URL.createObjectURL(f)})}
+function mostra(){$('prev').innerHTML=fotos.map((d,i)=>'<div class="thumb"><img src="'+d+'" alt="foto '+(i+1)+'"><button title="Tirar" onclick="fotos.splice('+i+',1);mostra()">✕</button></div>').join('')}
+$('fotos').onchange=async e=>{for(const f of [...e.target.files]){if(fotos.length>=4){alert('No máximo 4 fotos por post.');break}try{fotos.push(await reduz(f))}catch(_){alert('Não consegui abrir '+f.name)}}e.target.value='';mostra()};
 const N=x=>x==null?'–':Number(x).toLocaleString('pt-BR');
 async function numeros(novo){const d=await fetch(API+'/numeros'+(novo?'?novo=1':'')).then(r=>r.json()).catch(()=>({erro:'Falha de conexão.'}));
   if(d.erro){$('num').innerHTML='<span class="err">'+esc(d.erro)+'</span>';return}
