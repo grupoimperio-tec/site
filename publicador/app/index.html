@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Publicador Império · seu LinkedIn</title>
+<title>Looplix · seu LinkedIn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ details summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <div class="w">
-  <div class="marca"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M10 46V22l11 10 11-17 11 17 11-10v24z" fill="#e2b13c"/></svg>IMPÉRIO · PUBLICADOR</div>
+  <div class="marca"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M10 46V22l11 10 11-17 11 17 11-10v24z" fill="#e2b13c"/></svg>LOOPLIX · LINKEDIN</div>
   <h1>Seu LinkedIn,<br><i>no seu ritmo.</i></h1>
   <p class="mut" id="ola">Carregando…</p>
 
@@ -74,10 +74,11 @@ details summary{cursor:pointer;font-weight:600}
 
   <div class="card">
     <h2>📅 Agendar</h2>
+    <div id="boxAutor" style="display:none"><label for="autor">Publicar como</label><select id="autor"></select></div>
     <label for="quando">Quando publicar</label>
     <input type="datetime-local" id="quando">
     <div class="row"><button class="btn" id="bAgendar">Agendar no LinkedIn</button><span id="msgAg"></span></div>
-    <p class="mut" style="margin-bottom:0">O post sai sozinho no horário escolhido, direto no seu perfil. Você pode cancelar até a hora de sair.</p>
+    <p class="mut" style="margin-bottom:0">O post sai sozinho no horário escolhido, no perfil ou na Página que você escolheu. Você pode cancelar até a hora de sair.</p>
   </div>
 
   <div class="card">
@@ -85,7 +86,13 @@ details summary{cursor:pointer;font-weight:600}
     <div id="lista" class="mut">Nenhum post ainda.</div>
   </div>
 
-  <p class="mut" style="text-align:center;font-size:12px">A Império nunca vê a sua senha do LinkedIn. A conexão é feita na tela do próprio LinkedIn e vale 60 dias.</p>
+  <div class="card" id="cxNum" style="display:none">
+    <h2>📊 Números das suas Páginas</h2>
+    <div id="num" class="mut">Carregando…</div>
+    <div class="row"><button class="btn lite" id="bNum">Atualizar</button></div>
+  </div>
+
+  <p class="mut" style="text-align:center;font-size:12px">Ninguém vê a sua senha do LinkedIn. A conexão é feita na tela do próprio LinkedIn e vale 60 dias.</p>
 </div>
 <script>
 const qs=new URLSearchParams(location.search), C=qs.get('c'), K=qs.get('k');
@@ -103,9 +110,11 @@ async function carregar(){
   $('ola').textContent=d.nome?('Olá, '+d.nome.split(' ')[0]+'! Escreva, ajuste e agende os seus posts por aqui.'):'Escreva, ajuste e agende os seus posts por aqui.';
   if(d.conectado){const dias=Math.max(0,Math.round((d.expira-Date.now())/864e5));$('cxConexao').innerHTML='<span class="ok">✓ LinkedIn conectado</span> <span class="mut">· '+esc(d.nome||'')+' · autorização vale mais '+dias+' dias</span>'+(dias<=10?' <a class="btn lite" style="margin-left:8px" href="'+d.conectar+'">Renovar</a>':'')}
   else $('cxConexao').innerHTML='<h2>Primeiro passo: conectar o seu LinkedIn</h2><p class="mut">Você entra na tela do próprio LinkedIn e autoriza. Leva 1 minuto.</p><a class="btn gold" href="'+d.conectar+'">Conectar LinkedIn</a>';
+  if(d.autores&&d.autores.length>1){$('boxAutor').style.display='block';$('autor').innerHTML=d.autores.map(a=>'<option value="'+esc(a.urn)+'">'+esc(a.nome)+'</option>').join('')}
+  if(d.looplix){$('cxNum').style.display='block';numeros()}
   $('sobre').value=d.perfil.sobre||'';$('tom').value=d.perfil.tom||'';if(!d.perfil.sobre)$('detPerfil').open=true;
   $('uso').textContent=d.uso+' de '+d.limite+' rascunhos neste mês';
-  $('lista').innerHTML=d.posts.length?d.posts.map(p=>'<div class="post"><div><span class="pill '+p.status+'">'+(NOME_ST[p.status]||p.status)+'</span> <b>'+fmt(p.quando)+'</b><div class="mut">'+esc(p.inicio)+'…</div></div>'+(p.status==='aprovado'?'<button class="btn lite" onclick="cancelar(\''+p.id+'\')">Cancelar</button>':'')+'</div>').join(''):'Nenhum post ainda.';
+  $('lista').innerHTML=d.posts.length?d.posts.map(p=>'<div class="post"><div><span class="pill '+p.status+'">'+(NOME_ST[p.status]||p.status)+'</span> <b>'+fmt(p.quando)+'</b> <span class="mut">· '+esc(p.autor_nome||'Meu perfil')+'</span><div class="mut">'+esc(p.inicio)+'…</div></div>'+(p.status==='aprovado'?'<button class="btn lite" onclick="cancelar(\''+p.id+'\')">Cancelar</button>':'')+'</div>').join(''):'Nenhum post ainda.';
 }
 async function gerar(extra){
   const b=$('bIA');b.disabled=true;$('bAjuste').disabled=true;$('msgIA').textContent='Escrevendo… (uns 10 segundos)';
@@ -121,9 +130,15 @@ $('bAjuste').onclick=()=>gerar({ajuste:$('ajuste').value,anterior:$('texto').val
 $('texto').oninput=conta;
 $('bSalvar').onclick=async()=>{const r=await api('perfil',{sobre:$('sobre').value,tom:$('tom').value});$('msgPerfil').innerHTML=r.ok?'<span class="ok">Salvo</span>':'<span class="err">'+esc(r.erro)+'</span>'};
 $('bAgendar').onclick=async()=>{const v=$('quando').value;if(!v){$('msgAg').innerHTML='<span class="err">Escolha a data e a hora.</span>';return}
-  const b=$('bAgendar');b.disabled=true;const r=await api('agendar',{texto:$('texto').value,quando:new Date(v).toISOString()});b.disabled=false;
+  const b=$('bAgendar');b.disabled=true;const r=await api('agendar',{texto:$('texto').value,quando:new Date(v).toISOString(),autor:$('boxAutor').style.display==='block'?$('autor').value:undefined});b.disabled=false;
   $('msgAg').innerHTML=r.ok?'<span class="ok">Agendado para '+fmt(r.quando)+' ✓</span>':'<span class="err">'+esc(r.erro)+'</span>';if(r.ok){$('texto').value='';conta();carregar()}};
 (()=>{const d=new Date(Date.now()+864e5);d.setHours(8,30,0,0);const p=n=>String(n).padStart(2,'0');$('quando').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T08:30'})();
+const N=x=>x==null?'–':Number(x).toLocaleString('pt-BR');
+async function numeros(novo){const d=await fetch(API+'/numeros'+(novo?'?novo=1':'')).then(r=>r.json()).catch(()=>({erro:'Falha de conexão.'}));
+  if(d.erro){$('num').innerHTML='<span class="err">'+esc(d.erro)+'</span>';return}
+  $('num').innerHTML=d.paginas.length?d.paginas.map(p=>'<p><b>'+esc(p.nome)+'</b><br>Seguidores: <b>'+N(p.seguidores)+'</b>'+(p.total?' · Impressões: <b>'+N(p.total.impressionCount)+'</b> · Cliques: <b>'+N(p.total.clickCount)+'</b> · Reações: <b>'+N(p.total.likeCount)+'</b> · Engajamento: <b>'+(p.total.engagement!=null?(p.total.engagement*100).toFixed(1)+'%':'–')+'</b>':'')+'</p>'+(p.posts.length?p.posts.map(x=>'<div class="post"><div><b>'+fmt(x.quando)+'</b><div class="mut">'+esc(x.inicio)+'…</div></div><div class="mut" style="text-align:right">'+(x.n?N(x.n.impressionCount)+' impressões<br>'+N(x.n.clickCount)+' cliques · '+N(x.n.likeCount)+' reações':'sem números ainda')+'<br><a href="'+x.link+'" target="_blank" rel="noopener">ver no LinkedIn</a></div></div>').join(''):'<p class="mut">Os posts que você publicar pela Página aparecem aqui com os números.</p>')).join(''):'Nenhuma Página de empresa conectada. Para ver números, você precisa ser administrador de uma Página.';
+  $('num').insertAdjacentHTML('beforeend','<p class="mut" style="font-size:12px">Atualizado '+fmt(d.atualizado)+'</p>')}
+$('bNum').onclick=()=>numeros(true);
 carregar();
 </script>
 </body>

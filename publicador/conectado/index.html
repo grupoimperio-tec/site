@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Publicador Império</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Looplix</title>
 <style>body{font-family:system-ui,sans-serif;background:#0c0b09;color:#f3efe6;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}main{max-width:480px}h1{color:#e2b13c;font-size:28px}p{font-size:18px;line-height:1.5;color:#d8d2c4}</style></head>
 <body><main id="m"></main><script>
 const q=new URLSearchParams(location.search),m=document.getElementById('m');
-if(q.get('erro')) m.innerHTML='<h1>Não deu certo desta vez</h1><p>'+(q.get('erro')==='expirado'?'O link de conexão expirou.':'O LinkedIn não confirmou a conexão.')+' Peça um link novo para a Império e tente de novo. Nenhuma senha foi compartilhada.</p>';
-else{const n=(q.get('nome')||'').replace(/[<>&]/g,'');m.innerHTML='<h1>Pronto'+(n?', '+n:'')+'!</h1><p>Seu LinkedIn está conectado ao Publicador Império. A Império nunca vê a sua senha. A autorização vale 60 dias e avisamos antes de vencer.</p>';}
+if(q.get('erro')) m.innerHTML='<h1>Não deu certo desta vez</h1><p>'+(q.get('erro')==='expirado'?'O link de conexão expirou.':'O LinkedIn não confirmou a conexão.')+' Peça um link novo e tente de novo. Nenhuma senha foi compartilhada.</p>';
+else{const n=(q.get('nome')||'').replace(/[<>&]/g,'');m.innerHTML='<h1>Pronto'+(n?', '+n:'')+'!</h1><p>Seu LinkedIn está conectado ao Looplix'+(+q.get(\'paginas\')>0?', junto com '+q.get(\'paginas\')+(q.get(\'paginas\')==\'1\'?' Página de empresa':' Páginas de empresa'):'')+'. Ninguém vê a sua senha. A autorização vale 60 dias e avisamos antes de vencer. Pode voltar para o seu link do Looplix.</p>';}
 </script></body></html>
