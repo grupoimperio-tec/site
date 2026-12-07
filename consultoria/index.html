@@ -169,7 +169,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <ul>
       <li>Diagnóstico do seu perfil sem esperar a fila da semana</li>
       <li>Lugar na Lista de Fundadores, com conteúdo toda semana</li>
-      <li>Preço de fundador estendido até 07/12: R$ 399 em vez de R$ 799</li>
+      <li id="convite-preco">Preço de fundador estendido até 07/12: R$ 399 em vez de R$ 799</li>
       <li>Depois do diagnóstico, 3 convites para repassar a quem fizer sentido</li>
     </ul>
     <div class="ctas"><a class="btn" id="convite-btn" href="#" target="_blank" rel="noopener">Ativar meu convite no WhatsApp</a><a class="btn sec" href="#como">Antes, ver como funciona</a></div>
@@ -262,17 +262,18 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
   <section>
     <span class="eyebrow" id="preco">Investimento</span>
     <div class="preco">
-      <h2>Preço de fundador: <em>estendido até 07/12</em></h2>
-      <div class="linha-preco"><span class="de">R$ 799</span><span class="por">R$ 399</span></div>
+      <h2 id="preco-titulo">Preço de fundador: <em>estendido até 07/12</em></h2>
+      <div id="plano-voo" hidden></div>
+      <div class="linha-preco" id="preco-linha"><span class="de">R$ 799</span><span class="por">R$ 399</span></div>
       <ul>
-        <li>Preço de fundador para quem fechar até 07/12</li>
+        <li id="preco-item1">Preço de fundador para quem fechar até 07/12</li>
         <li>Bônus de fundador, para quem entrar na lista até 24/11: revisão completa do perfil 60 dias depois da entrega</li>
         <li>Pix ou cartão parcelado, com nota fiscal</li>
         <li>Na terceira semana você recebe uma prévia do resultado; se gostar, pedimos um depoimento</li>
       </ul>
       <div class="ctas"><a class="btn" id="comprar2" href="https://www.asaas.com/c/e3k8ziy0pqwq7m1m" target="_blank" rel="noopener">Comprar agora · R$ 399</a><a class="btn sec" href="https://wa.me/5511912866200?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20do%20meu%20LinkedIn." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
-      <p class="nota">Pix ou em até 10x no cartão (juros por conta da operadora), pelo link oficial da Asaas, em nome da empresa. Pagou, a gente te chama no WhatsApp para começar.</p>
-      <div class="cal">
+      <p class="nota" id="preco-nota">Pix ou em até 10x no cartão (juros por conta da operadora), pelo link oficial da Asaas, em nome da empresa. Pagou, a gente te chama no WhatsApp para começar.</p>
+      <div class="cal" id="preco-cal">
         <div><b>17 a 24/11</b>Lista de fundadores aberta, com diagnóstico gratuito</div>
         <div><b>24/11</b>Abertura do preço de fundador para quem está na lista</div>
         <div><b>07/12</b>Encerramento do preço de fundador</div>
@@ -355,6 +356,32 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     erro.textContent="";
     window.open(link(v),"_blank","noopener");
   });
+})();
+</script>
+<script>
+/* Plano de Voo 2027: troca de preço pela data (horário de Brasília) */
+(function(){
+  var KIWI="https://pay.kiwify.com.br/xIqXez9";
+  var BOLSA="https://wa.me/5511912866200?text=QUERO";
+  function d(s){return new Date(s+"T00:00:00-03:00").getTime();}
+  var t=Date.now();
+  if(t<d("2026-12-08"))return;
+  var fases=[["2026-12-08","Bolsa grátis","08 e 09/12",null],["2026-12-10","Lote 1","10 a 16/12",97],["2026-12-17","Lote 2","17 a 23/12",197],["2026-12-24","Lote 3","24 a 31/12",297],["2027-01-01","Preço cheio","a partir de 01/01/2027",799]];
+  var atual=0;for(var i=0;i<fases.length;i++){if(t>=d(fases[i][0]))atual=i;}
+  var f=fases[atual],bolsa=(f[3]===null);
+  var href=bolsa?BOLSA:KIWI,txt=bolsa?"Quero a bolsa":"Comprar agora · R$ "+f[3];
+  ["comprar1","comprar2","comprar3"].forEach(function(id){var b=document.getElementById(id);if(b){b.href=href;b.textContent=txt;}});
+  function set(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+  var tab='<table style="width:100%;border-collapse:collapse;margin:12px 0">';
+  fases.forEach(function(x,i){var v=x[3]===null?"Grátis (WhatsApp)":"R$ "+x[3];tab+='<tr style="'+(i===atual?'font-weight:700':'opacity:.75')+'"><td style="padding:6px 0">'+x[1]+'</td><td>'+x[2]+'</td><td style="text-align:right">'+v+'</td></tr>';});
+  tab+='</table>';
+  var pv=document.getElementById("plano-voo");if(pv){pv.innerHTML=tab;pv.hidden=false;}
+  set("preco-titulo","Plano de Voo 2027: <em>"+(bolsa?"bolsa grátis até 09/12":f[1].toLowerCase()+", "+f[2])+"</em>");
+  var l=document.getElementById("preco-linha");if(l)l.hidden=true;
+  set("preco-item1",bolsa?"Bolsa: mande QUERO e o link do seu LinkedIn no WhatsApp":"Valor do "+f[1].toLowerCase()+": R$ "+f[3]);
+  set("preco-nota",bolsa?"A bolsa é pelo WhatsApp da Império. Nunca pedimos senha nem acesso à sua conta.":"Pix ou cartão, pelo checkout oficial da Kiwify, em nome da empresa. Pagou, a gente te chama no WhatsApp para começar.");
+  var c=document.getElementById("preco-cal");if(c)c.hidden=true;
+  set("convite-preco",bolsa?"Bolsa grátis do Plano de Voo 2027 até 09/12":"Plano de Voo 2027: "+f[1].toLowerCase()+" a R$ "+f[3]);
 })();
 </script>
 </body></html>
