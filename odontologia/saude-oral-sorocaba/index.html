@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saúde Oral · Centro de Reabilitação e Saúde Oral · Sorocaba (modelo de demonstração)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: clínica de reabilitação oral com 40 anos, mãe e filha, tecnologia de consultório.
+   Público: adultos de 35 a 75 anos em Sorocaba que precisam repor dentes ou cuidar do sorriso, com medo de dor.
+   Tarefa da página: levar a uma conversa no WhatsApp para marcar avaliação.
+   Cor: o azul da marca da clínica sobre branco porcelana; azul-água de apoio; um dourado discreto só no selo de 40 anos.
+   Tipo: Sora nos títulos (precisão de consultório), Atkinson Hyperlegible no texto (leitura fácil para quem tem 60+).
+   Ousadia em um lugar: o desenho técnico do implante no topo, com legendas do que a clínica usa. O resto é calmo. */
+:root{
+--porcelana:#f6f8f9;--esmalte:#e8eef2;--marinho:#0e3a57;--marinho-2:#0a2a40;--agua:#5fa8c8;--grafite:#1d2a33;--cinza:#53636e;--linha:#cfdbe3;--ouro:#b8935a;--wa:#1c9d50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--porcelana);color:var(--grafite);font:18px/1.65 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Sora',system-ui,sans-serif;color:var(--marinho);margin:0;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px);font-weight:700}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.demo{background:var(--marinho-2);color:#d6e6ef;font-size:14px;text-align:center;padding:9px 16px}
+.demo strong{color:#fff}
+header{position:sticky;top:0;z-index:10;background:rgba(246,248,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.marca{font-family:'Sora',system-ui,sans-serif;font-weight:700;font-size:21px;color:var(--marinho);text-decoration:none;line-height:1.1}
+.marca small{display:block;font:400 13px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--cinza)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--cinza);font-size:16px;padding:10px 12px;border-radius:8px}
+nav a:hover{color:var(--marinho);background:var(--esmalte)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:12px;font:700 17px/1 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;border:2px solid transparent}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#178a45}
+.btn-linha{border-color:var(--marinho);color:var(--marinho)}
+.btn-linha:hover{background:var(--esmalte)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--agua);outline-offset:3px}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* topo */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.selo{display:inline-flex;align-items:center;gap:10px;color:var(--marinho);font-weight:700;margin-bottom:18px}
+.selo b{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ouro);color:var(--ouro);font:700 18px 'Sora',system-ui,sans-serif}
+.hero p.lead{font-size:20px;color:var(--cinza);margin:18px 0 26px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.fatos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--cinza);font-size:16px;padding:0;list-style:none}
+.fatos li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--agua);margin-right:8px;vertical-align:2px}
+.desenho{margin:0;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:18px}
+.desenho svg{width:100%;height:auto;display:block}
+.desenho figcaption{font-size:14px;color:var(--cinza);margin-top:6px}
+
+/* tratamentos */
+.bloco{padding:clamp(48px,6vw,88px) 0}
+.esmalte{background:var(--esmalte)}
+.intro{max-width:640px;margin-bottom:30px;color:var(--cinza)}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(24px,5vw,64px)}
+.item{padding:22px 0;border-top:1px solid var(--linha)}
+.item h3{margin-bottom:6px}
+.item p{color:var(--cinza);margin:0;font-size:17px}
+
+/* tecnologia */
+.tec{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+.tec dl{margin:0;display:grid;gap:0}
+.tec dt{font:600 18px 'Sora',system-ui,sans-serif;color:var(--marinho);padding-top:18px;border-top:1px solid var(--linha)}
+.tec dd{margin:4px 0 18px;color:var(--cinza)}
+
+/* equipe */
+.equipe{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:10px}
+.pessoa{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:24px}
+.pessoa .ini{width:56px;height:56px;border-radius:50%;background:var(--marinho);color:#fff;display:grid;place-items:center;font:700 20px 'Sora',system-ui,sans-serif;margin-bottom:14px}
+.pessoa p{color:var(--cinza);margin:6px 0 0;font-size:17px}
+
+/* avaliacoes */
+.nota{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.nota strong{font:700 clamp(44px,6vw,64px)/1 'Sora',system-ui,sans-serif;color:var(--marinho)}
+.estrelas{color:#e0a823;font-size:26px;letter-spacing:2px}
+.temas{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:18px 0 22px}
+.temas li{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 16px;font-size:16px}
+
+/* agendar */
+.passos{list-style:none;padding:0;margin:24px 0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.passos li{counter-increment:p;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--agua);color:#fff;font:700 17px 'Sora',system-ui,sans-serif;margin-bottom:12px}
+.passos b{display:block;color:var(--marinho);font-family:'Sora',system-ui,sans-serif;margin-bottom:4px}
+
+/* onde */
+.onde{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px)}
+.horas{width:100%;border-collapse:collapse;font-size:17px}
+.horas td{padding:10px 0;border-top:1px solid var(--linha)}
+.horas td+td{text-align:right}
+.mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);min-height:300px;background:var(--esmalte)}
+.mapa iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+footer{background:var(--marinho-2);color:#c4d6e1;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+.wa-fixo{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 6px 20px rgba(14,58,87,.25)}
+
+@media(max-width:860px){
+ .hero .wrap,.tec,.onde{grid-template-columns:1fr}
+ .lista,.equipe,.passos{grid-template-columns:1fr}
+ nav{display:none}
+ .wa-fixo span{display:none}
+ .wa-fixo{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<div class="demo"><strong>Modelo de demonstração</strong> preparado pelo Grupo Império para o Centro de Reabilitação e Saúde Oral. Não é o site oficial da clínica. Informações públicas, a confirmar com a clínica.</div>
+
+<header>
+ <div class="wrap top">
+  <a class="marca" href="#inicio">Saúde Oral<small>Centro de Reabilitação e Saúde Oral · Sorocaba</small></a>
+  <nav aria-label="Seções">
+   <a href="#tratamentos">Tratamentos</a><a href="#tecnologia">Conforto e tecnologia</a><a href="#equipe">Equipe</a><a href="#onde">Como chegar</a>
+  </nav>
+  <a class="btn btn-wa" href="https://wa.me/5515991270548?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2Z"/></svg>
+   Marcar avaliação
+  </a>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <div class="selo"><b>40</b>anos de odontologia em Sorocaba</div>
+   <h1>Reabilitação oral feita com calma, precisão e tecnologia de consultório.</h1>
+   <p class="lead">Implantes, próteses, lentes de contato dental e tratamento de gengiva com a Dra. Maria Teresa e a Dra. Mayra Laino Albiero, mãe e filha, em uma clínica com anestesia computadorizada e sedação consciente.</p>
+   <div class="acoes">
+    <a class="btn btn-wa" href="https://wa.me/5515991270548?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Marcar avaliação pelo WhatsApp</a>
+    <a class="btn btn-linha" href="tel:+551532325774">Ligar (15) 3232-5774</a>
+   </div>
+   <ul class="fatos">
+    <li>5,0 no Google, com 41 avaliações</li>
+    <li>Estacionamento próprio</li>
+    <li>Entrada e banheiro acessíveis</li>
+   </ul>
+  </div>
+  <figure class="desenho">
+   <svg viewBox="0 0 480 380" role="img" aria-labelledby="t1">
+    <title id="t1">Desenho de um implante dentário: coroa, pilar e implante na gengiva e no osso</title>
+    <rect x="0" y="0" width="480" height="380" fill="#fff"/>
+    <!-- osso -->
+    <path d="M40 205 C 110 190, 310 190, 380 205 L 380 360 L 40 360 Z" fill="#eef3f6"/>
+    <g stroke="#cfdbe3" stroke-width="1">
+     <path d="M60 250 h40 M130 290 h50 M250 270 h40 M300 320 h50 M90 330 h40"/>
+    </g>
+    <!-- gengiva -->
+    <path d="M40 175 C 100 160, 150 182, 210 172 C 270 162, 320 182, 380 170 L 380 210 C 300 198, 120 198, 40 210 Z" fill="#f3c9c9" stroke="#d99a9a" stroke-width="1.5"/>
+    <!-- implante (parafuso) -->
+    <g>
+     <path d="M188 200 L232 200 L228 330 Q210 350 192 330 Z" fill="#9fb3c1" stroke="#0e3a57" stroke-width="2"/>
+     <g stroke="#0e3a57" stroke-width="2" fill="none">
+      <path d="M186 214 L234 206 M186 232 L234 224 M187 250 L233 242 M188 268 L232 260 M189 286 L231 278 M190 304 L230 296 M192 320 L228 313"/>
+     </g>
+    </g>
+    <!-- pilar -->
+    <path d="M196 150 L224 150 L230 200 L190 200 Z" fill="#c7d4dd" stroke="#0e3a57" stroke-width="2"/>
+    <!-- coroa -->
+    <path d="M168 150 C 160 110, 168 70, 186 58 C 196 52, 204 66, 210 66 C 216 66, 224 52, 234 58 C 252 70, 260 110, 252 150 C 236 162, 184 162, 168 150 Z" fill="#ffffff" stroke="#0e3a57" stroke-width="2.5"/>
+    <path d="M184 92 C 196 100, 224 100, 236 92" stroke="#5fa8c8" stroke-width="2" fill="none"/>
+    <!-- legendas -->
+    <g font-family="Atkinson Hyperlegible, sans-serif" font-size="14" fill="#1d2a33">
+     <path d="M256 96 H300" stroke="#5fa8c8" stroke-width="1.5"/>
+     <text x="306" y="92">Coroa</text><text x="306" y="110" fill="#53636e" font-size="12.5">desenhada no CAD/CAM</text>
+     <path d="M228 176 H300" stroke="#5fa8c8" stroke-width="1.5"/>
+     <text x="306" y="172">Pilar</text><text x="306" y="190" fill="#53636e" font-size="12.5">une coroa e implante</text>
+     <path d="M232 270 H300" stroke="#5fa8c8" stroke-width="1.5"/>
+     <text x="306" y="266">Implante</text><text x="306" y="284" fill="#53636e" font-size="12.5">fixado no osso</text>
+     <text x="52" y="196" fill="#9a5a5a" font-size="12.5">gengiva</text>
+     <text x="52" y="350" fill="#53636e" font-size="12.5">osso</text>
+    </g>
+   </svg>
+   <figcaption>Como um implante repõe um dente perdido: a raiz nova fica no osso e a coroa é feita sob medida.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="bloco esmalte" id="tratamentos">
+ <div class="wrap">
+  <h2>Tratamentos</h2>
+  <p class="intro">Do primeiro check-up à reabilitação completa da boca. A primeira consulta avalia o caso e define o plano de tratamento.</p>
+  <div class="lista">
+   <div class="item"><h3>Implantes e próteses</h3><p>Reposição de um ou de vários dentes, com próteses fixas sobre implantes e reabilitação oral.</p></div>
+   <div class="item"><h3>Lentes de contato dental e facetas</h3><p>Ajuste de cor, forma e tamanho dos dentes para um sorriso harmônico e natural.</p></div>
+   <div class="item"><h3>Gengiva</h3><p>Periodontia, cirurgia gengival e plástica de gengiva.</p></div>
+   <div class="item"><h3>Ortodontia e alinhadores invisíveis</h3><p>Alinhamento dos dentes com aparelho ou com alinhadores transparentes.</p></div>
+   <div class="item"><h3>Clareamento</h3><p>Clareamento dental com acompanhamento da dentista.</p></div>
+   <div class="item"><h3>Tratamento de canal</h3><p>Endodontia com apoio da microscopia odontológica.</p></div>
+   <div class="item"><h3>Prevenção e manutenção</h3><p>Limpeza, revisão e cuidado para os tratamentos durarem mais.</p></div>
+   <div class="item"><h3>Harmonização orofacial</h3><p>Toxina botulínica e preenchimento orofacial.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="bloco" id="tecnologia">
+ <div class="wrap tec">
+  <div>
+   <h2>Conforto e tecnologia</h2>
+   <p class="intro">Recursos que deixam o atendimento mais preciso e mais tranquilo para quem tem medo de dentista.</p>
+  </div>
+  <dl>
+   <dt>Anestesia computadorizada</dt><dd>A anestesia entra de forma controlada, com menos desconforto na aplicação.</dd>
+   <dt>Sedação consciente com óxido nitroso</dt><dd>Para quem fica ansioso na cadeira: relaxa sem perder a consciência.</dd>
+   <dt>Escaneamento intraoral</dt><dd>O molde da boca é feito por imagem digital.</dd>
+   <dt>Sistema CAD/CAM</dt><dd>Coroas e peças desenhadas e produzidas por computador.</dd>
+   <dt>Microscopia odontológica</dt><dd>Mais aumento e luz para diagnóstico e tratamentos de precisão.</dd>
+   <dt>Laser cirúrgico e laserterapia</dt><dd>Apoio a cirurgias e à recuperação.</dd>
+  </dl>
+ </div>
+</section>
+
+<section class="bloco esmalte" id="equipe">
+ <div class="wrap">
+  <h2>Equipe</h2>
+  <p class="intro">Uma clínica de família: mãe e filha atendendo juntas, com a experiência de quatro décadas em Sorocaba.</p>
+  <div class="equipe">
+   <div class="pessoa"><div class="ini" aria-hidden="true">MT</div><h3>Dra. Maria Teresa Laino Albiero</h3><p>Responsável técnica · CRO/SP 29.762</p></div>
+   <div class="pessoa"><div class="ini" aria-hidden="true">M</div><h3>Dra. Mayra Laino Albiero</h3><p>Dentista da clínica</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="bloco" id="avaliacoes">
+ <div class="wrap">
+  <h2>O que os pacientes dizem no Google</h2>
+  <div class="nota"><strong>5,0</strong><span class="estrelas" aria-hidden="true">★★★★★</span><span>41 avaliações, todas com 5 estrelas</span></div>
+  <p>Os assuntos que mais aparecem nas avaliações:</p>
+  <ul class="temas"><li>Segurança</li><li>Atenção das recepcionistas</li><li>Tecnologia de ponta</li><li>Higiene</li></ul>
+  <a class="btn btn-linha" href="https://www.google.com/maps?cid=10280382103235816969" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+ </div>
+</section>
+
+<section class="bloco esmalte" id="agendar">
+ <div class="wrap">
+  <h2>Marcar uma avaliação</h2>
+  <ol class="passos">
+   <li><b>Chame no WhatsApp</b>A recepção responde e entende o que você precisa.</li>
+   <li><b>Escolha dia e horário</b>De segunda a quinta das 8h às 19h, sexta até as 18h.</li>
+   <li><b>Receba a confirmação</b>Você recebe o endereço e um lembrete antes da consulta.</li>
+  </ol>
+  <a class="btn btn-wa" href="https://wa.me/5515991270548?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp (15) 99127-0548</a>
+ </div>
+</section>
+
+<section class="bloco" id="onde">
+ <div class="wrap onde">
+  <div>
+   <h2>Como chegar</h2>
+   <p>Rua Ana Monteiro de Carvalho, 262<br>Jardim Santa Rosália, Sorocaba (SP)<br>CEP 18090-230</p>
+   <p>Estacionamento próprio. Entrada e banheiro acessíveis para cadeirantes.</p>
+   <table class="horas" aria-label="Horário de atendimento">
+    <tr><td>Segunda a quinta</td><td>8h às 19h</td></tr>
+    <tr><td>Sexta</td><td>8h às 18h</td></tr>
+    <tr><td>Sábado e domingo</td><td>Fechado</td></tr>
+   </table>
+   <p style="margin-top:18px"><a class="btn btn-linha" href="https://www.google.com/maps?cid=10280382103235816969" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+  </div>
+  <div class="mapa"><iframe title="Mapa da clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=R.%20Ana%20Monteiro%20de%20Carvalho%2C%20262%20-%20Sorocaba&output=embed"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div>Centro de Reabilitação e Saúde Oral · Sorocaba (SP)<br>Responsável técnica: Dra. Maria Teresa Laino Albiero, CRO/SP 29.762<br><a href="https://www.instagram.com/cr.saudeoral/" target="_blank" rel="noopener">Instagram @cr.saudeoral</a></div>
+  <div>Modelo de demonstração · Site e agendamento por <a href="https://grupoimperio.tec.br">Grupo Império</a></div>
+ </div>
+</footer>
+
+<a class="btn btn-wa wa-fixo" href="https://wa.me/5515991270548?text=Ol%C3%A1!%20Vi%20o%20site%20e%20gostaria%20de%20marcar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Chamar a clínica no WhatsApp">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span>WhatsApp</span>
+</a>
+</body>
+</html>
