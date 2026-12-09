@@ -3,5 +3,6 @@ Allow: /
 Disallow: /podologia/
 Disallow: /fisioterapia/
 Disallow: /odontologia/
+Disallow: /automotivo/
 
 Sitemap: https://grupoimperio.tec.br/sitemap.xml
