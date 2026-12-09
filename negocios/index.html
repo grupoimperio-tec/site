@@ -2,10 +2,10 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Império Negócios Locais · site, avaliações no Google, WhatsApp automático e pagamentos</title>
-<meta name="description" content="Tecnologia para negócio local: placa de avaliação do Google, site, página de vendas, atendimento automático no WhatsApp e Instagram e pagamento por Pix e cartão. Diagnóstico grátis.">
+<title>Império Negócios Locais · site, Google, WhatsApp, CRM e BPO financeiro</title>
+<meta name="description" content="Soluções para negócio local: site profissional, Google (perfil e placa de avaliação), atendimento automático no WhatsApp, CRM com agenda e BPO financeiro. Diagnóstico grátis.">
 <meta property="og:title" content="Império Negócios Locais">
-<meta property="og:description" content="Ajudamos seu negócio a ficar bem posicionado no Google e vender mais: site, avaliações, WhatsApp automático, CRM, estoque e pagamentos. Diagnóstico grátis.">
+<meta property="og:description" content="Seu negócio achado no Google, atendido no WhatsApp, com clientes organizados e o financeiro em dia. Diagnóstico grátis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grupoimperio.tec.br/negocios/">
 <link rel="canonical" href="https://grupoimperio.tec.br/negocios/">
@@ -80,6 +80,13 @@ h2.sec{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.5vw,40p
 .caso p{margin:0;color:var(--tx2)}
 details{border-bottom:1px solid var(--linha);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--tx2);margin:8px 0 0}
 .flutua{position:fixed;right:16px;bottom:16px;z-index:40}
+.escolha{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.escolha li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;background:var(--carvao);border:1px solid var(--linha);border-radius:14px;padding:14px 18px}
+.escolha b{font-weight:600}
+.escolha span{color:var(--ouro);font-weight:700;font-size:15px;text-align:right}
+@media(max-width:560px){.escolha li{grid-template-columns:1fr}.escolha span{text-align:left}}
+.frente .dor-l{font-size:14.5px;color:var(--ouro2);margin:0;flex:0 0 auto}
+.nota{font-size:13.5px;color:var(--cinza);margin:14px 0 0}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -108,72 +115,53 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
 
   <header class="hero">
     <span class="eyebrow">Tecnologia para negócio local</span>
-    <h1>Seu negócio bem posicionado <em>e vendendo ainda mais.</em></h1>
-    <p>Para clínicas, salões, academias, restaurantes, lojas e prestadores de serviço: a Império ajuda você a ser achado e bem avaliado no Google, atender todo cliente na hora pelo WhatsApp e receber por Pix e cartão sem complicação. Do QR Code no balcão ao pagamento caindo na conta.</p>
-    <div class="acoes"><a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20gr%C3%A1tis%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o diagnóstico grátis</a><a class="btn sec" href="#solucoes">Ver as soluções</a></div>
+    <h1>Achado no Google, atendido no WhatsApp <em>e com o financeiro em dia.</em></h1>
+    <p>Cinco soluções para clínicas, oficinas, salões, lojas e prestadores de serviço venderem mais. Você escolhe só o que falta, e a gente monta tudo.</p>
+    <div class="acoes"><a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20gr%C3%A1tis%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero o diagnóstico grátis</a><a class="btn sec" href="#solucoes">Ver as 5 soluções</a></div>
   </header>
 
-  <section aria-label="Onde o cliente se perde">
-    <h2 class="sec">Onde dá para vender mais</h2>
-    <p class="sub">Quatro pontos que, ajustados, trazem mais cliente para quase todo negócio local, em poucos dias.</p>
-    <div class="dor">
-      <div><b>Achou no Google e não achou site</b><p>O cliente quer ver serviços, preços e fotos antes de chamar. Sem site, ele vai para o concorrente que tem.</p></div>
-      <div><b>Chamou no WhatsApp e ninguém respondeu</b><p>Fora do horário ou no meio do atendimento, a mensagem fica para depois e o cliente desiste.</p></div>
-      <div><b>Gostou, mas não avaliou</b><p>Cliente satisfeito esquece de avaliar. Pedir na hora certa, com um QR Code, muda a nota e o volume.</p></div>
-      <div><b>Quis pagar e travou</b><p>Pedir chave Pix, mandar foto do comprovante, conferir: cada passo a mais derruba a venda.</p></div>
-    </div>
+  <section aria-label="Por onde começar">
+    <h2 class="sec">Por onde começar</h2>
+    <p class="sub">Ache a frase que mais parece com o seu dia a dia.</p>
+    <ul class="escolha">
+      <li><b>"O cliente procura no Google e acha o concorrente."</b><span>Google + Site</span></li>
+      <li><b>"Mensagem chega à noite ou no sábado e fica sem resposta."</b><span>WhatsApp</span></li>
+      <li><b>"Cliente some e eu esqueço de chamar de volta."</b><span>CRM com agenda</span></li>
+      <li><b>"O financeiro come o meu tempo e eu nunca sei o saldo certo."</b><span>BPO financeiro</span></li>
+    </ul>
   </section>
 
   <section id="solucoes" aria-label="Soluções">
-    <h2 class="sec">O que entregamos</h2>
-    <p class="sub">Você escolhe só o que falta. Tudo funciona junto e fica no nome do seu negócio.</p>
+    <h2 class="sec">As 5 soluções</h2>
+    <p class="sub">Cada uma funciona sozinha. Juntas, uma alimenta a outra. Tudo fica no nome do seu negócio.</p>
     <div class="frentes">
-      <div class="frente"><span class="n">01</span><h2>Placa de avaliação do Google</h2><p>Placa com QR Code (e aproximação por celular, opcional) para o balcão, a mesa ou a recepção. O cliente aponta a câmera e cai direto na tela de avaliar.</p><ul><li>Arte com a sua marca</li><li>Link direto para a avaliação</li><li>Mensagem pronta para pedir avaliação no WhatsApp</li></ul></div>
-      <div class="frente"><span class="n">02</span><h2>Perfil do Google em dia</h2><p>Revisão do perfil da empresa no Google: categorias, horários, fotos, serviços, produtos e respostas às avaliações.</p><ul><li>Mais chance de aparecer no mapa</li><li>Respostas modelo para avaliações</li><li>Postagens e fotos atualizadas</li></ul></div>
-      <div class="frente"><span class="n">03</span><h2>Site profissional</h2><p>Site rápido, feito para celular, com seus serviços, fotos, avaliações, mapa e botão de WhatsApp. Domínio próprio e hospedagem inclusos na configuração.</p><ul><li>Pronto para aparecer no Google</li><li>Botão de agendar ou pedir orçamento</li><li>Você pede mudanças pelo WhatsApp</li></ul></div>
-      <div class="frente"><span class="n">04</span><h2>Página de vendas e catálogo</h2><p>Página para uma oferta, um serviço, um cardápio ou o catálogo inteiro, com preço claro e botão de comprar.</p><ul><li>Para campanhas e datas especiais</li><li>Pronta para anúncio no Instagram e Google</li><li>Medição de visitas e cliques</li></ul></div>
-      <div class="frente"><span class="n">05</span><h2>Atendimento automático no WhatsApp</h2><p>O cliente é atendido na hora, 24 horas: menu com botões, agendamento, preços, endereço, formas de pagamento, confirmação e lembrete. Quando precisa, passa para você.</p><ul><li>Agenda e cadastro de clientes</li><li>Lembretes e follow-up</li><li>Número oficial do WhatsApp do negócio</li></ul></div>
-      <div class="frente"><span class="n">06</span><h2>CRM: clientes e vendas organizados</h2><p>Um painel com todos os clientes, conversas, agendamentos, histórico de compras e atendimentos. Você vê quem sumiu, quem está para voltar e quanto cada canal vendeu.</p><ul><li>Cadastro e histórico de cada cliente</li><li>Agenda e funil de vendas</li><li>Ligado ao WhatsApp e ao site</li></ul></div>
-      <div class="frente"><span class="n">07</span><h2>Instagram que responde sozinho</h2><p>Quem comenta uma palavra no post ou no Reels recebe o link no direct na hora. Funciona para catálogo, agenda, cardápio e promoções.</p><ul><li>Palavras-chave por campanha</li><li>Resposta pública e no direct</li><li>Sem depender de ferramenta paga por mês</li></ul></div>
-      <div class="frente"><span class="n">08</span><h2>Pagamento integrado</h2><p>Pix, cartão em até 12x e boleto em links de pagamento ou direto no site e no WhatsApp. O valor vai para a sua conta e a confirmação chega sozinha.</p><ul><li>Link de pagamento por serviço ou produto</li><li>Cobrança recorrente para planos e mensalidades</li><li>Comprovante automático para o cliente</li></ul></div>
-      <div class="frente"><span class="n">09</span><h2>Divulgação e vídeos</h2><p>Anúncios no Instagram, Facebook e Google para a sua região, e vídeos animados ou feitos com IA a partir das suas fotos.</p><ul><li>Campanha por bairro ou cidade</li><li>Reels animados para a marca</li><li>Relatório simples do que trouxe cliente</li></ul></div>
-      <div class="frente"><span class="n">10</span><h2>Estoque e cadastro de produtos</h2><p>Cadastro de produtos com fotos, preço e variações em um lugar só, e estoque que baixa sozinho a cada venda no site, no WhatsApp, na loja física e nos marketplaces (Mercado Livre, Shopee, Amazon).</p><ul><li>Produto cadastrado uma vez, vendido em todos os canais</li><li>Aviso de estoque baixo e de reposição</li><li>Relatório do que mais vende e do que está parado</li></ul></div>
+      <div class="frente"><span class="n">01</span><h2>Site profissional</h2><p class="dor-l">Para quem não tem site ou tem um site lento e desatualizado.</p><p>Site rápido no celular, com a cara do seu negócio: serviços, avaliações, mapa e botão de WhatsApp em todas as telas.</p><ul><li>Feito com as suas informações reais</li><li>Pronto para aparecer no Google</li><li>Mudanças pedidas pelo WhatsApp</li></ul></div>
+      <div class="frente"><span class="n">02</span><h2>Google</h2><p class="dor-l">Para quem tem boas avaliações, mas aparece atrás do concorrente.</p><p>Perfil da Empresa no Google revisado e dentro das regras, e placa com QR Code para o cliente avaliar na hora.</p><ul><li>Categorias, serviços, horários e fotos</li><li>Placa de avaliação com a sua marca</li><li>Gestão mensal opcional: posts e respostas</li></ul></div>
+      <div class="frente"><span class="n">03</span><h2>Atendimento no WhatsApp</h2><p class="dor-l">Para quem perde cliente porque não consegue responder na hora.</p><p>Atendimento automático 24 horas, com botões: tira as dúvidas comuns, oferece horário e passa para você quando precisa.</p><ul><li>Responde à noite e no fim de semana</li><li>Agendamento e lembrete automático</li><li>Você assume a conversa quando quiser</li></ul></div>
+      <div class="frente"><span class="n">04</span><h2>CRM com agenda</h2><p class="dor-l">Para quem controla cliente e agenda no caderno ou na memória.</p><p>Agenda, cadastro e histórico de cada cliente em um lugar só, ligado ao WhatsApp, com lembrete para o cliente voltar.</p><ul><li>Agenda por profissional</li><li>Ficha e histórico do cliente</li><li>Lembrete de retorno e de revisão</li></ul></div>
+      <div class="frente"><span class="n">05</span><h2>BPO financeiro</h2><p class="dor-l">Para quem perde horas com contas, extratos e planilhas.</p><p>A rotina financeira do dia a dia feita pela Império: contas a pagar e a receber, conferência das vendas com o banco e notas fiscais organizadas, com o resumo no celular.</p><ul><li>Contas a pagar e a receber em dia</li><li>Vendas do cartão e do Pix conferidas com o extrato</li><li>Saldo e resultado do mês sem planilha</li></ul></div>
     </div>
-  </section>
-
-  <section aria-label="Pacotes">
-    <h2 class="sec">Pacotes</h2>
-    <p class="sub">Comece pelo que traz cliente mais rápido. Os valores saem no diagnóstico, de acordo com o tamanho do negócio.</p>
-    <div class="pacotes">
-      <div class="pac"><h3>Presença</h3><p>Para ser achado e bem avaliado.</p><ul><li>Placa de avaliação com QR Code</li><li>Perfil do Google revisado</li><li>Site profissional de 1 página</li></ul></div>
-      <div class="pac rec"><h3>Vendas</h3><p>Para transformar a visita em pedido pago.</p><ul><li>Tudo do Presença</li><li>Página de vendas ou catálogo</li><li>Pagamento por Pix e cartão integrado</li><li>Instagram que responde sozinho</li></ul></div>
-      <div class="pac"><h3>Atendimento completo</h3><p>Para atender, agendar e cobrar sem parar o dia.</p><ul><li>Tudo do Vendas</li><li>Atendimento automático no WhatsApp com agenda</li><li>CRM com clientes, histórico e funil</li><li>Estoque e cadastro de produtos integrados</li><li>Lembretes, confirmação e follow-up</li><li>Acompanhamento mensal</li></ul></div>
-    </div>
+    <p class="nota">O BPO cuida da rotina financeira. A contabilidade continua com o seu contador.</p>
   </section>
 
   <section aria-label="Como funciona">
     <h2 class="sec">Como funciona</h2>
     <ol class="passos">
-      <li><div><b>Diagnóstico grátis</b><span>Olhamos o seu Google, Instagram, WhatsApp e site (se tiver) e mostramos onde dá para atrair e vender mais.</span></div></li>
-      <li><div><b>Proposta</b><span>Você recebe o que fazer primeiro, prazo e valor, pelo WhatsApp.</span></div></li>
-      <li><div><b>Montagem</b><span>Nós configuramos tudo. Você só manda fotos, preços e aprova.</span></div></li>
-      <li><div><b>No ar e acompanhado</b><span>Publicamos, testamos com você e ajustamos nas primeiras semanas.</span></div></li>
+      <li><div><b>Diagnóstico grátis</b><span>Olhamos o seu Google, site, Instagram e WhatsApp e mostramos onde você está perdendo cliente, com números.</span></div></li>
+      <li><div><b>Prévia</b><span>Quando faz sentido, mostramos uma prévia do seu site com as suas informações, antes de você decidir.</span></div></li>
+      <li><div><b>Proposta</b><span>O que fazer primeiro, prazo e valor, por escrito.</span></div></li>
+      <li><div><b>No ar e acompanhado</b><span>Nós montamos, você aprova, e ajustamos junto nas primeiras semanas.</span></div></li>
     </ol>
-  </section>
-
-  <section class="caso" aria-label="Caso real">
-    <span class="eyebrow">Caso real · Itu</span>
-    <h2 class="sec">Podologia com site, agenda e WhatsApp automático</h2>
-    <p>Para uma podóloga de Itu montamos o site, o atendimento automático no WhatsApp com menu, preços, formas de pagamento e agendamento, e o CRM onde ela vê a agenda e o histórico de cada paciente.</p>
-    <p><a href="/podologia/claudia-nunes/">Ver o site no ar →</a></p>
   </section>
 
   <section aria-label="Perguntas">
     <h2 class="sec">Perguntas comuns</h2>
+    <details><summary>Quanto custa?</summary><p>Depende do que o seu negócio precisa. Você pode contratar uma solução só. O valor sai no diagnóstico, que é grátis.</p></details>
     <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você manda as informações pelo WhatsApp e aprova. A configuração é com a gente.</p></details>
-    <details><summary>O site e as contas ficam no meu nome?</summary><p>Sim. Domínio, perfil do Google, WhatsApp e conta de pagamento são do seu negócio.</p></details>
+    <details><summary>O site e as contas ficam no meu nome?</summary><p>Sim. Perfil do Google, WhatsApp e domínio próprio são do seu negócio.</p></details>
+    <details><summary>O BPO substitui o meu contador?</summary><p>Não. O BPO cuida do financeiro do dia a dia. A contabilidade e os impostos continuam com o seu contador, e nós passamos tudo organizado para ele.</p></details>
     <details><summary>Vocês pedem senha?</summary><p>Não pedimos senha. Os acessos são dados por convite ou autorização nas próprias plataformas.</p></details>
-    <details><summary>Atendem fora de Itu?</summary><p>Sim. Tudo é feito a distância, para qualquer cidade do Brasil. A placa vai pelo correio.</p></details>
+    <details><summary>Atendem fora de Itu?</summary><p>Sim. Tudo pode ser feito a distância. A placa de avaliação vai pelo correio.</p></details>
   </section>
 
   <section class="contato" aria-label="Contato">
@@ -181,7 +169,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20gr%C3%A1tis%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir diagnóstico grátis</a>
   </section>
 
-  <footer>© 2026 Grupo Império · <a href="/privacidade/">Privacidade</a></footer>
+  <footer>© 2026 Grupo Império · contato@grupoimperio.tec.br · <a href="/privacidade/">Privacidade</a></footer>
 </div>
 <div class="flutua"><a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20o%20diagn%C3%B3stico%20gr%C3%A1tis%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a></div>
 </body></html>
