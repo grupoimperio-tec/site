@@ -7,5 +7,6 @@ Disallow: /automotivo/
 Disallow: /beleza/
 Disallow: /academia/
 Disallow: /pet/
+Disallow: /barbearia/
 
 Sitemap: https://grupoimperio.tec.br/sitemap.xml
