@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>API oficial do WhatsApp com coexistência para desenvolvedores · Looplix</title>
-<meta name="description" content="Looplix: API oficial do WhatsApp para o seu sistema, em reais. O seu cliente conecta o WhatsApp Business pelo celular, no mesmo número (coexistência), e as mensagens chegam na sua plataforma. Provedora de Tecnologia verificada pela Meta.">
+<meta name="description" content="Looplix: API oficial do WhatsApp para o seu sistema, em reais e por número conectado. O seu cliente conecta o WhatsApp Business pelo celular, no mesmo número (coexistência), e as mensagens chegam na sua plataforma. Provedora de Tecnologia verificada pela Meta.">
 <meta property="og:title" content="Looplix · API oficial do WhatsApp com coexistência, em reais">
 <meta property="og:description" content="A conexão oficial do WhatsApp para o seu sistema, no mesmo número do seu cliente. Lista dos primeiros parceiros aberta.">
 <meta property="og:type" content="website">
@@ -126,7 +126,32 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
 .selo b{color:var(--marfim)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Looplix", "serviceType": "Infraestrutura de conexão oficial do WhatsApp", "url": "https://grupoimperio.tec.br/looplix/", "provider": {"@id": "https://grupoimperio.tec.br/#org"}, "areaServed": "BR", "audience": {"@type": "Audience", "audienceType": "Desenvolvedores, agências e softwares de gestão"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quem paga as mensagens?", "acceptedAnswer": {"@type": "Answer", "text": "A Meta cobra as mensagens direto do seu cliente, no cartão dele, pela tarifa oficial em reais. A Império cobra só a mensalidade da infraestrutura."}}, {"@type": "Question", "name": "Preciso ter um app aprovado na Meta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A conexão usa o app da Império, que já é Provedor de Tecnologia verificado pela Meta."}}, {"@type": "Question", "name": "O número do meu cliente precisa ser novo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Funciona com o número que ele já usa no WhatsApp Business. Se o número estiver ligado a outro provedor de API, ele precisa ser liberado lá antes da conexão."}}, {"@type": "Question", "name": "Meu cliente usa o WhatsApp comum. Funciona?", "acceptedAnswer": {"@type": "Answer", "text": "Ele passa para o WhatsApp Business no mesmo número, sem custo, e depois conecta."}}, {"@type": "Question", "name": "Posso fazer disparo em massa?", "acceptedAnswer": {"@type": "Answer", "text": "Só dentro das regras do WhatsApp: mensagens para quem aceitou receber e modelos aprovados pela Meta. Uso fora disso derruba números e não é aceito."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Lançamento: R$ 499 por mês para quem assinar de 22/12/2026 a 07/01/2027. A partir de 08/01/2027, R$ 999 por mês. Nos dois casos, mais o custo das mensagens, que segue a tabela oficial da Meta e é cobrado por ela direto do seu cliente. Em reais, sem mensalidade em dólar."}}]}</script>
+
+<style>
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.preco{background:var(--carvao);border:1px solid var(--linha);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.preco.on{border:2px solid var(--ouro)}
+.preco h3{font-family:var(--display);font-weight:600;font-size:24px;margin:0}
+.preco .v{font-family:var(--num);font-size:38px;line-height:1;color:var(--ouro)}
+.preco .v small{font-family:var(--texto);font-size:14px;color:var(--tx2);font-weight:500}
+.preco p{margin:0;color:var(--tx2);font-size:14.5px}
+form.cad{display:grid;gap:18px;background:var(--carvao);border:1px solid var(--linha);border-radius:20px;padding:24px}
+form.cad fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+form.cad legend{font-weight:600;margin-bottom:6px}
+form.cad .ops{display:flex;flex-wrap:wrap;gap:8px}
+form.cad label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-size:14.5px;color:var(--tx2);cursor:pointer}
+form.cad input{accent-color:var(--ouro)}
+form.cad label:has(input:checked){border-color:var(--ouro);color:var(--marfim)}
+form.cad label:focus-within{outline:2px solid var(--ouro2);outline-offset:2px}
+form.cad button{border:0;cursor:pointer;justify-self:start;font-family:inherit}
+#cad-erro{color:var(--ouro2);font-size:14px;margin:0;min-height:1em}
+.tab{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.tab th,.tab td{border-bottom:1px solid var(--linha);padding:12px 10px;text-align:left;vertical-align:top}
+.tab th{color:var(--ouro);font-weight:600}
+.tab td:first-child{color:var(--tx2)}
+.tabwrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "pt-BR", "mainEntity": [{"@type": "Question", "name": "Quem paga as mensagens?", "acceptedAnswer": {"@type": "Answer", "text": "A Meta cobra as mensagens direto do seu cliente, no cartão dele, pela tarifa oficial em reais. A Império cobra só a mensalidade da infraestrutura."}}, {"@type": "Question", "name": "Preciso ter um app aprovado na Meta?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A conexão usa o app da Império, que já é Provedor de Tecnologia verificado pela Meta."}}, {"@type": "Question", "name": "O número do meu cliente precisa ser novo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Funciona com o número que ele já usa no WhatsApp Business. Se o número estiver ligado a outro provedor de API, ele precisa ser liberado lá antes da conexão."}}, {"@type": "Question", "name": "Meu cliente usa o WhatsApp comum. Funciona?", "acceptedAnswer": {"@type": "Answer", "text": "Ele passa para o WhatsApp Business no mesmo número, sem custo, e depois conecta."}}, {"@type": "Question", "name": "Posso fazer disparo em massa?", "acceptedAnswer": {"@type": "Answer", "text": "Só dentro das regras do WhatsApp: mensagens para quem aceitou receber e modelos aprovados pela Meta. Uso fora disso derruba números e não é aceito."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp: R$ 145 por número conectado por mês para assinaturas de 22/12/2026 a 07/01/2027. A partir de 08/01/2027, R$ 199 por número por mês. Nos dois casos, mais o custo das mensagens, que segue a tabela oficial da Meta e é cobrado por ela direto do seu cliente."}}, {"@type": "Question", "name": "Tem quantidade mínima de números?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você pode conectar um número só e ir aumentando."}}]}</script>
 </head><body>
 <a class="voltar" href="/">IMPÉRIO</a>
 <a class="voltar" style="left:auto;right:12px" href="/looplix/en/" hreflang="en" lang="en">EN</a>
@@ -136,8 +161,8 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
   <header class="hero">
     <span class="eyebrow">Looplix · API oficial do WhatsApp para desenvolvedores e agências</span>
     <h1>A conexão oficial do WhatsApp <em>para o seu sistema.</em></h1>
-    <p>O seu cliente conecta o WhatsApp dele pelo próprio celular, no mesmo número que já usa, e as mensagens chegam no seu sistema. Você não precisa virar parceiro da Meta, montar app próprio nem pagar mensalidade em dólar.</p>
-    <div class="acoes"><a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20dos%20primeiros%20parceiros%20do%20Looplix." target="_blank" rel="noopener">Quero ser um dos primeiros parceiros</a><a class="btn sec" href="#canais">Ver os canais</a></div>
+    <p>O seu cliente conecta o WhatsApp dele pelo próprio celular, no mesmo número que já usa, e as mensagens chegam no seu sistema. Você não precisa virar parceiro da Meta, montar app próprio nem pagar em dólar ou euro. Cobrança por número conectado, como nos provedores internacionais, por bem menos.</p>
+    <div class="acoes"><a class="btn" href="#cadastro">Fazer o cadastro do pré-lançamento</a><a class="btn sec" href="#precos">Ver os preços</a></div>
   </header>
 
   <section class="selo" aria-label="Credencial">
@@ -180,9 +205,43 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <div class="principios">
       <div><b>Oficial</b><p>Plataforma do WhatsApp Business, sem simular o WhatsApp Web e sem risco de bloqueio por isso.</p></div>
       <div><b>Mesmo número</b><p>Coexistência: o app continua no celular do seu cliente.</p></div>
-      <div><b>Em reais</b><p>R$ 499 por mês para quem assinar de 22/12/2026 a 07/01/2027. A partir de 08/01/2027, R$ 999 por mês. Mais o custo das mensagens da Meta.</p></div>
+      <div><b>Em reais</b><p>Preço por número conectado, sem mínimo. Sem câmbio e sem taxa em cima das mensagens da Meta.</p></div>
       <div><b>Cliente dono</b><p>A conta do WhatsApp fica no nome do seu cliente, não no nosso.</p></div>
     </div>
+  </section>
+
+  <section id="precos" aria-label="Preços">
+    <h2 class="sec">Preço por número, em reais</h2>
+    <p class="sub">Você paga por número conectado, sem mínimo: pode começar com um só. As mensagens seguem a tabela oficial da Meta e são cobradas por ela direto do seu cliente, sem taxa nossa em cima.</p>
+    <div class="precos">
+      <div class="preco on"><h3>WhatsApp</h3><div class="v">R$ 145 <small>por número/mês no lançamento</small></div><p>Para assinaturas de 22/12/2026 a 07/01/2027, com vagas liberadas por ordem de cadastro.</p><p>A partir de 08/01/2027: <b>R$ 199 por número/mês</b>.</p></div>
+      <div class="preco"><h3>Instagram, LinkedIn e TikTok</h3><p>Entram com preço de lançamento e preço normal, também por conta conectada, assim que cada plataforma liberar o nosso acesso.</p></div>
+    </div>
+    <p class="nota">Quer ver lado a lado com outros provedores? <a href="/looplix/comparativo/">Comparativo de preços</a>.</p>
+  </section>
+
+  <section id="cadastro" aria-label="Cadastro do pré-lançamento">
+    <h2 class="sec">Cadastro do pré-lançamento</h2>
+    <p class="sub">Seis perguntas de clicar. As respostas chegam para nós pelo WhatsApp, e a gente libera o acesso por ordem de cadastro.</p>
+<form class="cad" id="cad" novalidate>
+  <fieldset><legend>1. Quantos números quer conectar nos primeiros 3 meses?</legend><div class="ops"><label><input type="radio" name="q1" value="1" required> 1</label><label><input type="radio" name="q1" value="2 a 5" required> 2 a 5</label><label><input type="radio" name="q1" value="6 a 20" required> 6 a 20</label><label><input type="radio" name="q1" value="Mais de 20" required> Mais de 20</label></div></fieldset>
+  <fieldset><legend>2. Para que vai usar?</legend><div class="ops"><label><input type="radio" name="q2" value="Atendimento" required> Atendimento</label><label><input type="radio" name="q2" value="Agenda e lembretes" required> Agenda e lembretes</label><label><input type="radio" name="q2" value="Vendas e cobrança" required> Vendas e cobrança</label><label><input type="radio" name="q2" value="Avisos do sistema" required> Avisos do sistema</label><label><input type="radio" name="q2" value="Outro" required> Outro</label></div></fieldset>
+  <fieldset><legend>3. Vai mandar mensagem para quem não falou com você nas últimas 24 h?</legend><div class="ops"><label><input type="radio" name="q3" value="Não" required> Não</label><label><input type="radio" name="q3" value="Só lembretes e avisos" required> Só lembretes e avisos</label><label><input type="radio" name="q3" value="Sim, campanhas" required> Sim, campanhas</label></div></fieldset>
+  <fieldset><legend>4. Os números já estão no WhatsApp Business?</legend><div class="ops"><label><input type="radio" name="q4" value="Todos" required> Todos</label><label><input type="radio" name="q4" value="Alguns" required> Alguns</label><label><input type="radio" name="q4" value="Não, ou estão em outro provedor" required> Não, ou estão em outro provedor</label></div></fieldset>
+  <fieldset><legend>5. Você é:</legend><div class="ops"><label><input type="radio" name="q5" value="Desenvolvedor ou software house" required> Desenvolvedor ou software house</label><label><input type="radio" name="q5" value="Agência" required> Agência</label><label><input type="radio" name="q5" value="Empresa, para o próprio número" required> Empresa, para o próprio número</label></div></fieldset>
+  <fieldset><legend>6. Seus clientes estão em:</legend><div class="ops"><label><input type="radio" name="q6" value="Brasil" required> Brasil</label><label><input type="radio" name="q6" value="Fora do Brasil" required> Fora do Brasil</label><label><input type="radio" name="q6" value="Os dois" required> Os dois</label></div></fieldset>
+  <p id="cad-erro" role="alert"></p>
+  <button class="btn" type="submit">Enviar cadastro pelo WhatsApp</button>
+</form>
+<script>
+(function(){var f=document.getElementById('cad');if(!f)return;var Q=["Quantos números quer conectar nos primeiros 3 meses?", "Para que vai usar?", "Vai mandar mensagem para quem não falou com você nas últimas 24 h?", "Os números já estão no WhatsApp Business?", "Você é:", "Seus clientes estão em:"];
+f.addEventListener('submit',function(e){e.preventDefault();var linhas=[],falta=0;
+for(var i=1;i<=Q.length;i++){var r=f.querySelector('input[name=q'+i+']:checked');if(!r){falta++;continue}linhas.push(i+'. '+Q[i-1]+' '+r.value)}
+var err=document.getElementById('cad-erro');if(falta){err.textContent="Responda as 6 perguntas para enviar.";return}err.textContent='';
+var t="Olá! Quero entrar no pré-lançamento do Looplix. Meu cadastro:"+'\n'+linhas.join('\n');
+if(window.fbq)fbq('track','Lead');
+window.open('https://wa.me/5511919163757?text='+encodeURIComponent(t),'_blank','noopener');});})();
+</script>
   </section>
 
   <section aria-label="Perguntas">
@@ -192,15 +251,16 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <details><summary>O número do meu cliente precisa ser novo?</summary><p>Não. Funciona com o número que ele já usa no WhatsApp Business. Se o número estiver ligado a outro provedor de API, ele precisa ser liberado lá antes da conexão.</p></details>
     <details><summary>Meu cliente usa o WhatsApp comum. Funciona?</summary><p>Ele passa para o WhatsApp Business no mesmo número, sem custo, e depois conecta.</p></details>
     <details><summary>Posso fazer disparo em massa?</summary><p>Só dentro das regras do WhatsApp: mensagens para quem aceitou receber e modelos aprovados pela Meta. Uso fora disso derruba números e não é aceito.</p></details>
-    <details><summary>Quanto custa?</summary><p>Lançamento: R$ 499 por mês para quem assinar de 22/12/2026 a 07/01/2027. A partir de 08/01/2027, R$ 999 por mês. Nos dois casos, mais o custo das mensagens, que segue a tabela oficial da Meta e é cobrado por ela direto do seu cliente. Em reais, sem mensalidade em dólar.</p></details>
+    <details><summary>Quanto custa?</summary><p>WhatsApp: R$ 145 por número conectado por mês para assinaturas de 22/12/2026 a 07/01/2027. A partir de 08/01/2027, R$ 199 por número por mês. Nos dois casos, mais o custo das mensagens, que segue a tabela oficial da Meta e é cobrado por ela direto do seu cliente.</p></details>
+    <details><summary>Tem quantidade mínima de números?</summary><p>Não. Você pode conectar um número só e ir aumentando.</p></details>
   </section>
 
   <section class="contato" aria-label="Contato">
     <p>Tem um sistema e quer o WhatsApp oficial dos seus clientes dentro dele?</p>
-    <a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20dos%20primeiros%20parceiros%20do%20Looplix." target="_blank" rel="noopener">Entrar na lista</a>
+    <a class="btn" href="#cadastro">Fazer o cadastro</a>
   </section>
 
-  <footer>© 2026 <a href="/">Grupo Império</a> · contato@grupoimperio.tec.br · <a href="/negocios/">soluções para negócios locais</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a></footer>
+  <footer>© 2026 <a href="/">Grupo Império</a> · contato@grupoimperio.tec.br · <a href="/looplix/comparativo/">comparativo</a> · <a href="/negocios/">soluções para negócios locais</a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a></footer>
 </div>
 <div class="flutua"><a class="btn" href="https://wa.me/5511919163757?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20dos%20primeiros%20parceiros%20do%20Looplix." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a></div>
 </body></html>

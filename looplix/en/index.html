@@ -126,7 +126,32 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
 .selo b{color:var(--marfim)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Looplix", "serviceType": "Official WhatsApp Business API connection infrastructure", "url": "https://grupoimperio.tec.br/looplix/en/", "inLanguage": "en", "provider": {"@id": "https://grupoimperio.tec.br/#org"}, "audience": {"@type": "Audience", "audienceType": "Developers, agencies and business software vendors"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Who pays for the messages?", "acceptedAnswer": {"@type": "Answer", "text": "Meta bills message costs directly to your client, on their own payment method, at Meta's official rates. Império only charges the infrastructure subscription."}}, {"@type": "Question", "name": "Do I need my own Meta-approved app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The connection runs on Império's app, which is already a Meta-verified Tech Provider."}}, {"@type": "Question", "name": "Does my client need a new phone number?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works with the number they already use on WhatsApp Business. If the number is linked to another API provider, it must be released there before connecting."}}, {"@type": "Question", "name": "My client uses regular WhatsApp. Will it work?", "acceptedAnswer": {"@type": "Answer", "text": "They switch to WhatsApp Business on the same number, at no cost, and then connect."}}, {"@type": "Question", "name": "Can I send bulk messages?", "acceptedAnswer": {"@type": "Answer", "text": "Only within WhatsApp's rules: messages to people who opted in and Meta-approved templates. Anything outside that gets numbers banned and is not accepted."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Launch price: R$ 499 (Brazilian reais) per month for subscriptions made from Dec 22, 2026 to Jan 7, 2027. From Jan 8, 2027: R$ 999 per month. In both cases, plus message costs, which follow Meta's official rates and are billed by Meta directly to your client."}}]}</script>
+
+<style>
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.preco{background:var(--carvao);border:1px solid var(--linha);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.preco.on{border:2px solid var(--ouro)}
+.preco h3{font-family:var(--display);font-weight:600;font-size:24px;margin:0}
+.preco .v{font-family:var(--num);font-size:38px;line-height:1;color:var(--ouro)}
+.preco .v small{font-family:var(--texto);font-size:14px;color:var(--tx2);font-weight:500}
+.preco p{margin:0;color:var(--tx2);font-size:14.5px}
+form.cad{display:grid;gap:18px;background:var(--carvao);border:1px solid var(--linha);border-radius:20px;padding:24px}
+form.cad fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+form.cad legend{font-weight:600;margin-bottom:6px}
+form.cad .ops{display:flex;flex-wrap:wrap;gap:8px}
+form.cad label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-size:14.5px;color:var(--tx2);cursor:pointer}
+form.cad input{accent-color:var(--ouro)}
+form.cad label:has(input:checked){border-color:var(--ouro);color:var(--marfim)}
+form.cad label:focus-within{outline:2px solid var(--ouro2);outline-offset:2px}
+form.cad button{border:0;cursor:pointer;justify-self:start;font-family:inherit}
+#cad-erro{color:var(--ouro2);font-size:14px;margin:0;min-height:1em}
+.tab{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
+.tab th,.tab td{border-bottom:1px solid var(--linha);padding:12px 10px;text-align:left;vertical-align:top}
+.tab th{color:var(--ouro);font-weight:600}
+.tab td:first-child{color:var(--tx2)}
+.tabwrap{overflow-x:auto}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Who pays for the messages?", "acceptedAnswer": {"@type": "Answer", "text": "Meta bills message costs directly to your client, on their own payment method, at Meta's official rates. Império only charges the infrastructure subscription."}}, {"@type": "Question", "name": "Do I need my own Meta-approved app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The connection runs on Império's app, which is already a Meta-verified Tech Provider."}}, {"@type": "Question", "name": "Does my client need a new phone number?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works with the number they already use on WhatsApp Business. If the number is linked to another API provider, it must be released there before connecting."}}, {"@type": "Question", "name": "My client uses regular WhatsApp. Will it work?", "acceptedAnswer": {"@type": "Answer", "text": "They switch to WhatsApp Business on the same number, at no cost, and then connect."}}, {"@type": "Question", "name": "Can I send bulk messages?", "acceptedAnswer": {"@type": "Answer", "text": "Only within WhatsApp's rules: messages to people who opted in and Meta-approved templates. Anything outside that gets numbers banned and is not accepted."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp: R$ 145 (Brazilian reais) per connected number per month for subscriptions made from Dec 22, 2026 to Jan 7, 2027. From Jan 8, 2027: R$ 199 per number per month. In both cases, plus message costs, which follow Meta's official rates and are billed by Meta directly to your client."}}, {"@type": "Question", "name": "Is there a minimum number of numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. You can connect a single number and grow from there."}}]}</script>
 </head><body>
 <a class="voltar" href="/">IMPÉRIO</a>
 <a class="voltar" style="left:auto;right:12px" href="/looplix/" hreflang="pt-BR" lang="pt-BR">PT</a>
@@ -136,8 +161,8 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
   <header class="hero">
     <span class="eyebrow">Looplix · Official WhatsApp API for developers and agencies</span>
     <h1>The official WhatsApp connection <em>for your platform.</em></h1>
-    <p>Your client connects their WhatsApp from their own phone, on the number they already use, and messages arrive in your system. No need to become a Meta partner or build and get your own app approved.</p>
-    <div class="acoes"><a class="btn" href="https://wa.me/5511919163757?text=Hello!%20I%27d%20like%20to%20join%20the%20Looplix%20early%20partner%20list." target="_blank" rel="noopener">Join the early partner list</a><a class="btn sec" href="#channels">See the channels</a></div>
+    <p>Your client connects their WhatsApp from their own phone, on the number they already use, and messages arrive in your system. No need to become a Meta partner or build and get your own app approved. Priced per connected number, like the international providers, for much less.</p>
+    <div class="acoes"><a class="btn" href="#signup">Sign up for the pre-launch</a><a class="btn sec" href="#pricing">See pricing</a></div>
   </header>
 
   <section class="selo" aria-label="Credential">
@@ -180,9 +205,43 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <div class="principios">
       <div><b>Official</b><p>WhatsApp Business Platform, no WhatsApp Web emulation and no ban risk from that.</p></div>
       <div><b>Same number</b><p>Coexistence: the app stays on your client's phone.</p></div>
-      <div><b>Clear pricing</b><p>R$ 499/month for subscriptions made Dec 22, 2026 – Jan 7, 2027. From Jan 8, 2027, R$ 999/month. Plus Meta's message costs.</p></div>
+      <div><b>Clear pricing</b><p>Per connected number, no minimum. No markup on Meta's message fees.</p></div>
       <div><b>Client owns it</b><p>The WhatsApp account stays in your client's name, not ours.</p></div>
     </div>
+  </section>
+
+  <section id="pricing" aria-label="Pricing">
+    <h2 class="sec">Priced per number</h2>
+    <p class="sub">You pay per connected number, with no minimum: start with just one. Prices are in Brazilian reais (BRL). Messages follow Meta's official rates and are billed by Meta directly to your client, with no markup from us.</p>
+    <div class="precos">
+      <div class="preco on"><h3>WhatsApp</h3><div class="v">R$ 145 <small>per number/month at launch</small></div><p>For subscriptions made Dec 22, 2026 – Jan 7, 2027, with spots released in sign-up order.</p><p>From Jan 8, 2027: <b>R$ 199 per number/month</b>.</p></div>
+      <div class="preco"><h3>Instagram, LinkedIn and TikTok</h3><p>Each comes with a launch price and a regular price, also per connected account, as soon as each platform approves our access.</p></div>
+    </div>
+    <p class="nota">Want a side-by-side view with other providers? <a href="/looplix/en/compare/">Pricing comparison</a>.</p>
+  </section>
+
+  <section id="signup" aria-label="Pre-launch sign-up">
+    <h2 class="sec">Pre-launch sign-up</h2>
+    <p class="sub">Six quick multiple-choice questions. Your answers reach us on WhatsApp, and we release access in sign-up order.</p>
+<form class="cad" id="cad" novalidate>
+  <fieldset><legend>1. How many numbers do you plan to connect in the first 3 months?</legend><div class="ops"><label><input type="radio" name="q1" value="1" required> 1</label><label><input type="radio" name="q1" value="2 to 5" required> 2 to 5</label><label><input type="radio" name="q1" value="6 to 20" required> 6 to 20</label><label><input type="radio" name="q1" value="More than 20" required> More than 20</label></div></fieldset>
+  <fieldset><legend>2. What will you use it for?</legend><div class="ops"><label><input type="radio" name="q2" value="Customer support" required> Customer support</label><label><input type="radio" name="q2" value="Scheduling and reminders" required> Scheduling and reminders</label><label><input type="radio" name="q2" value="Sales and billing" required> Sales and billing</label><label><input type="radio" name="q2" value="System notifications" required> System notifications</label><label><input type="radio" name="q2" value="Other" required> Other</label></div></fieldset>
+  <fieldset><legend>3. Will you message people who haven't contacted you in the last 24 h?</legend><div class="ops"><label><input type="radio" name="q3" value="No" required> No</label><label><input type="radio" name="q3" value="Only reminders and notices" required> Only reminders and notices</label><label><input type="radio" name="q3" value="Yes, campaigns" required> Yes, campaigns</label></div></fieldset>
+  <fieldset><legend>4. Are the numbers already on WhatsApp Business?</legend><div class="ops"><label><input type="radio" name="q4" value="All of them" required> All of them</label><label><input type="radio" name="q4" value="Some" required> Some</label><label><input type="radio" name="q4" value="No, or they are with another provider" required> No, or they are with another provider</label></div></fieldset>
+  <fieldset><legend>5. You are:</legend><div class="ops"><label><input type="radio" name="q5" value="Developer or software house" required> Developer or software house</label><label><input type="radio" name="q5" value="Agency" required> Agency</label><label><input type="radio" name="q5" value="Business, for its own number" required> Business, for its own number</label></div></fieldset>
+  <fieldset><legend>6. Your clients are in:</legend><div class="ops"><label><input type="radio" name="q6" value="Brazil" required> Brazil</label><label><input type="radio" name="q6" value="Outside Brazil" required> Outside Brazil</label><label><input type="radio" name="q6" value="Both" required> Both</label></div></fieldset>
+  <p id="cad-erro" role="alert"></p>
+  <button class="btn" type="submit">Send sign-up via WhatsApp</button>
+</form>
+<script>
+(function(){var f=document.getElementById('cad');if(!f)return;var Q=["How many numbers do you plan to connect in the first 3 months?", "What will you use it for?", "Will you message people who haven't contacted you in the last 24 h?", "Are the numbers already on WhatsApp Business?", "You are:", "Your clients are in:"];
+f.addEventListener('submit',function(e){e.preventDefault();var linhas=[],falta=0;
+for(var i=1;i<=Q.length;i++){var r=f.querySelector('input[name=q'+i+']:checked');if(!r){falta++;continue}linhas.push(i+'. '+Q[i-1]+' '+r.value)}
+var err=document.getElementById('cad-erro');if(falta){err.textContent="Answer all 6 questions to send.";return}err.textContent='';
+var t="Hello! I'd like to join the Looplix pre-launch. My sign-up:"+'\n'+linhas.join('\n');
+if(window.fbq)fbq('track','Lead');
+window.open('https://wa.me/5511919163757?text='+encodeURIComponent(t),'_blank','noopener');});})();
+</script>
   </section>
 
   <section aria-label="FAQ">
@@ -192,15 +251,16 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})()
     <details><summary>Does my client need a new phone number?</summary><p>No. It works with the number they already use on WhatsApp Business. If the number is linked to another API provider, it must be released there before connecting.</p></details>
     <details><summary>My client uses regular WhatsApp. Will it work?</summary><p>They switch to WhatsApp Business on the same number, at no cost, and then connect.</p></details>
     <details><summary>Can I send bulk messages?</summary><p>Only within WhatsApp's rules: messages to people who opted in and Meta-approved templates. Anything outside that gets numbers banned and is not accepted.</p></details>
-    <details><summary>How much does it cost?</summary><p>Launch price: R$ 499 (Brazilian reais) per month for subscriptions made from Dec 22, 2026 to Jan 7, 2027. From Jan 8, 2027: R$ 999 per month. In both cases, plus message costs, which follow Meta's official rates and are billed by Meta directly to your client.</p></details>
+    <details><summary>How much does it cost?</summary><p>WhatsApp: R$ 145 (Brazilian reais) per connected number per month for subscriptions made from Dec 22, 2026 to Jan 7, 2027. From Jan 8, 2027: R$ 199 per number per month. In both cases, plus message costs, which follow Meta's official rates and are billed by Meta directly to your client.</p></details>
+    <details><summary>Is there a minimum number of numbers?</summary><p>No. You can connect a single number and grow from there.</p></details>
   </section>
 
   <section class="contato" aria-label="Contact">
     <p>Do you run a platform and want your clients' official WhatsApp inside it?</p>
-    <a class="btn" href="https://wa.me/5511919163757?text=Hello!%20I%27d%20like%20to%20join%20the%20Looplix%20early%20partner%20list." target="_blank" rel="noopener">Join the list</a>
+    <a class="btn" href="#signup">Sign up</a>
   </section>
 
-  <footer>© 2026 <a href="/">Grupo Império</a> · contato@grupoimperio.tec.br · <a href="/looplix/">Português</a> · <a href="/termos/">Terms</a> · <a href="/privacidade/">Privacy</a></footer>
+  <footer>© 2026 <a href="/">Grupo Império</a> · contato@grupoimperio.tec.br · <a href="/looplix/en/compare/">Comparison</a> · <a href="/looplix/">Português</a> · <a href="/termos/">Terms</a> · <a href="/privacidade/">Privacy</a></footer>
 </div>
 <div class="flutua"><a class="btn" href="https://wa.me/5511919163757?text=Hello!%20I%27d%20like%20to%20join%20the%20Looplix%20early%20partner%20list." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a></div>
 </body></html>
