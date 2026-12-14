@@ -43,13 +43,33 @@ window.addEventListener('message',function(e){
     if(d.event==='CANCEL')msg('A conexão foi interrompida na etapa "'+(d.data&&d.data.current_step||'')+'". Você pode tocar no botão e tentar de novo.','err');
     if(d.event==='ERROR')msg('A Meta informou um erro: '+(d.data&&d.data.error_message||'')+'. Tente de novo ou fale com a gente.','err');}}catch(_){}
 });
+
+function criaSenha(s){
+ b.hidden=true;
+ st.hidden=false;
+ st.innerHTML='<p class="ok">✅ O seu WhatsApp está conectado.</p><h2 style="font-size:19px;margin:10px 0 4px">Agora crie a senha da sua agenda</h2><p style="margin:0 0 10px"><small>Pelo menos 10 caracteres, com letras e números. Não use nome, telefone, data de nascimento nem 123456. Só você vai saber essa senha.</small></p>'+
+  '<label for="s1">Senha</label><input id="s1" type="password" autocomplete="new-password" style="width:100%;padding:12px;border:1px solid #d9cfb4;border-radius:10px;font:inherit;margin:4px 0 10px">'+
+  '<label for="s2">Repita a senha</label><input id="s2" type="password" autocomplete="new-password" style="width:100%;padding:12px;border:1px solid #d9cfb4;border-radius:10px;font:inherit;margin:4px 0 6px">'+
+  '<p id="se" class="err" style="margin:6px 0"></p><button id="sb" class="btn" style="margin-top:6px">Criar senha e abrir a agenda</button>';
+ document.getElementById('sb').onclick=function(){
+  var s1=document.getElementById('s1').value, s2=document.getElementById('s2').value, se=document.getElementById('se');
+  if(s1!==s2){se.textContent='As duas senhas não são iguais.';return;}
+  this.disabled=true; se.textContent='';
+  var u=API.replace('/meta/conectar','/app/api/ativar')+(s.clinica?'?clinica='+encodeURIComponent(s.clinica):'');
+  fetch(u,{method:'POST',body:JSON.stringify({token_conexao:s.token,senha:s1})}).then(function(x){return x.json()}).then(function(r){
+   if(r.ok){ try{localStorage.setItem('tk',r.token)}catch(e){}
+    st.innerHTML='<p class="ok">✅ Senha criada.</p><p>Agora é só montar a sua agenda: cadastre os seus serviços e horários em Ajustes.</p>'+(s.agenda?'<a class="btn" style="display:block;text-align:center;text-decoration:none" href="'+s.agenda+'">Abrir a minha agenda</a>':'');
+   } else { se.textContent=r.erro||'Não foi possível criar a senha.'; document.getElementById('sb').disabled=false; }
+  }).catch(function(){ se.textContent='Sem conexão agora. Tente de novo.'; document.getElementById('sb').disabled=false; });
+ };
+}
 b.onclick=function(){
   b.disabled=true;msg('Abrindo a janela da Meta… se nada aparecer, permita pop-ups para este site.');
   FB.login(function(r){
     if(r.authResponse&&r.authResponse.code){
       msg('Conectando… só um instante.');
       fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:r.authResponse.code,clinica,waba_id:sess.waba_id,phone_number_id:sess.phone_number_id,business_id:sess.business_id,evento:sess.evento})})
-      .then(x=>x.json()).then(j=>{ if(j.ok) msg('✅ Pronto! O seu WhatsApp está conectado. Pode fechar esta página e avisar a gente.','ok'); else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada e te chama em seguida.','err'); b.disabled=false;})
+      .then(x=>x.json()).then(j=>{ if(j.ok){ if(j.senha&&j.senha.token){ criaSenha(j.senha); } else if(j.senha&&j.senha.temSenha&&j.senha.agenda){ msg('✅ Pronto! O seu WhatsApp está conectado. A sua agenda já tem senha: <a href="'+j.senha.agenda+'">abrir a minha agenda</a>.','ok'); } else msg('✅ Pronto! O seu WhatsApp está conectado. Pode fechar esta página.','ok'); } else msg('Recebemos a sua autorização, mas faltou uma etapa. A equipe da Império já foi avisada e te chama em seguida.','err'); b.disabled=false;})
       .catch(()=>{msg('Não conseguimos confirmar agora. A equipe da Império vai conferir e te avisa.','err');b.disabled=false;});
     } else { b.disabled=false; if(!st.innerHTML.includes('interrompida'))msg('A janela foi fechada antes de terminar. Toque no botão para tentar de novo.','err'); }
   },{config_id:CONFIG_ID,response_type:'code',override_default_response_type:true,extras:{version:'v5'}});
